@@ -7,7 +7,7 @@
     "seas_adj"
   ],
   "start": "1980-01-01",
-  "end": "2026-04-01",
+  "end": "2026-07-01",
   "title": {
     "en": "Gross domestic product (GDP)",
     "de": "Bruttoinlandprodukt (BIP)",
@@ -85,7 +85,7 @@
           "label": {
             "en": "Gross domestic product at market prices",
             "de": "Bruttoinlandprodukt zu Marktpreisen",
-            "fr": "Produit intérieur brut au prix du marché",
+            "fr": "Produit intérieur brut aux prix du marché",
             "it": "Prodotto interno lordo"
           },
           "data": true
@@ -218,7 +218,7 @@
         },
         "hotel": {
           "label": {
-            "en": "Accomodation, food services",
+            "en": "Accommodation and food services",
             "de": "Gastgewerbe",
             "fr": "Hébergement et restauration",
             "it": "Alloggio e ristorazione"
@@ -561,7 +561,7 @@
         "imp_serv": {
           "label": {
             "en": "Imports of services",
-            "de": "Dienstleistungsimport",
+            "de": "Dienstleistungsimporte",
             "fr": "Importations de services",
             "it": "Importazioni di servizi"
           },
@@ -588,7 +588,7 @@
         "exp_ex_v": {
           "label": {
             "en": "Exports of goods and services excluding valuables",
-            "de": "Waren- und Dienstleistungsexporte, ohne Wertsachen",
+            "de": "Waren- und Dienstleistungsexporte ohne Wertsachen",
             "fr": "Exportations de biens et de services sans objets de valeur",
             "it": "Esportazioni di beni e servizi senza oggetti di valore"
           },
@@ -597,7 +597,7 @@
         "exp_good_ex_v": {
           "label": {
             "en": "Exports of goods excluding valuables",
-            "de": "Warenexporte, ohne Wertsachen",
+            "de": "Warenexporte ohne Wertsachen",
             "fr": "Exportations de biens sans objets de valeur",
             "it": "Esportazioni di beni senza oggetti di valore"
           },
@@ -606,7 +606,7 @@
         "imp_ex_v": {
           "label": {
             "en": "Imports of goods and services excluding valuables",
-            "de": "Waren- und Dienstleistungsimporte, ohne Wertsachen",
+            "de": "Waren- und Dienstleistungsimporte ohne Wertsachen",
             "fr": "Importations de biens et de services sans objets de valeur",
             "it": "Importazioni di beni e servizi senza oggetti di valore"
           },
@@ -714,7 +714,7 @@
         "pi_paid": {
           "label": {
             "en": "Property income paid to the rest of the world",
-            "de": "Vermögenseinkommen an die übrigen Welt",
+            "de": "Vermögenseinkommen an die übrige Welt",
             "fr": "Revenus de la propriété versés au reste du monde",
             "it": "Redditi da capitale versati al resto del mondo"
           },
@@ -732,7 +732,7 @@
         "tr_rec": {
           "label": {
             "en": "Current transfers receivable from the rest of the world",
-            "de": "Laufende Transfers aus dem Rest der übrigen Welt",
+            "de": "Laufende Transfers aus der übrigen Welt",
             "fr": "Transferts courants à recevoir du reste du monde",
             "it": "Trasferimenti correnti ricevuti dal resto del mondo"
           },
@@ -917,12 +917,12 @@
       "it": "Punti percentuali"
     }
   },
-  "updated": "2026-08-28 07:07:34",
+  "updated": "2026-11-25 10:41:53",
   "notes": {
-    "en": "Swiss quarterly national accounts data. Production, expenditure and income approach. Nominal and real values. Seasonally and calendar adjusted data as well as unadjusted data.",
-    "de": "Daten der vierteljährlichen Volkswirtschaftlichen Gesamtrechnung der Schweiz. Produktions-, Ausgaben- und Einkommensseite des BIP. Saison- und kalenderbereinigte Daten sowie unbereinigte Daten.",
-    "fr": "Données des comptes nationaux trimestriels suisses. Approche de la production, de la dépense et du revenu. Données nominales et réelles. Données corrigées des variations saisonnières et du calendrier ainsi que données non corrigées.",
-    "it": "Dati della contabilità nazionale trimestrale svizzera. Approccio della produzione, delle spese e del reddito. Valori nominali e reali. Dati destagionalizzati e corretti per gli effetti di calendario e dati non corretti."
+    "en": "Swiss quarterly national accounts data. Production, expenditure and income approaches. Nominal and real values. Unadjusted, seasonally and calendar adjusted, sports event adjusted, and seasonally, calendar and sports event adjusted data.",
+    "de": "Daten der vierteljährlichen Volkswirtschaftlichen Gesamtrechnung der Schweiz. Produktions-, Ausgaben- und Einkommensseite des BIP. Nominale und reale Werte. Unbereinigte, saison- und kalenderbereinigte, Sportevent-bereinigte sowie saison-, kalender- und Sportevent-bereinigte Daten.",
+    "fr": "Données des comptes nationaux trimestriels suisses. Approches de la production, de la dépense et du revenu. Valeurs nominales et réelles. Données brutes, données corrigées des variations saisonnières et des effets calendaires, données corrigées des effets des événements sportifs et données corrigées des variations saisonnières, des effets calendaires et des effets des événements sportifs.",
+    "it": "Dati della contabilità nazionale trimestrale svizzera. Approcci della produzione, della spesa e del reddito. Valori nominali e reali. Dati grezzi, dati destagionalizzati e corretti dagli effetti di calendario, dati corretti dagli effetti degli eventi sportivi e dati destagionalizzati e corretti dagli effetti di calendario e degli eventi sportivi."
   },
   "topic": {
     "key": "national-accounts",
@@ -963,5 +963,5 @@
     "fr": "Production économique suisse par trimestre sous les trois optiques (production, dépenses et revenus), avec une correction pour les recettes des fédérations sportives.",
     "it": "Produzione economica svizzera per trimestre nelle tre ottiche (produzione, spesa e redditi), con una correzione per i ricavi delle federazioni sportive."
   },
-  "fetched_utc": "2026-11-29 08:21:41"
+  "fetched_utc": "2026-11-30 08:27:21"
 }
