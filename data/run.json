@@ -1,7 +1,7 @@
 {
-  "ts": "2026-11-30T14:23:16Z",
+  "ts": "2026-12-01T08:32:56Z",
   "attempted": 71,
-  "ok": 30,
+  "ok": 29,
   "unchanged": [
     "ch_snb_amarbma",
     "ch_snb_ambeschkla",
@@ -27,6 +27,7 @@
     "ch_snb_plkopr",
     "ch_snb_plkoprinfla",
     "ch_snb_rendeiduebd",
+    "ch_snb_snbbipo",
     "ch_snb_snbiprogq",
     "ch_snb_snbkosiq",
     "ch_snb_snbmoba",
