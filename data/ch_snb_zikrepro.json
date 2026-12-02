@@ -6,7 +6,7 @@
     "D1"
   ],
   "start": "1933-01-01",
-  "end": "2026-09-01",
+  "end": "2026-10-01",
   "title": {
     "en": "Published interest rates",
     "de": "Publizierte Zinssätze",
@@ -828,7 +828,7 @@
       }
     }
   },
-  "updated": "2026-11-02 14:30",
+  "updated": "2026-12-01 14:30",
   "topic": {
     "key": "money-banking",
     "name": {
@@ -867,5 +867,5 @@
     "fr": "Pour cent",
     "it": "Percento"
   },
-  "fetched_utc": "2026-11-03 08:28:10"
+  "fetched_utc": "2026-12-02 08:38:04"
 }

@@ -5,7 +5,7 @@
     "D0"
   ],
   "start": "1972-01-01",
-  "end": "2026-10-01",
+  "end": "2026-11-01",
   "title": {
     "en": "Money market rates",
     "de": "Geldmarktsätze",
@@ -384,7 +384,7 @@
       }
     }
   },
-  "updated": "2026-11-02 14:30",
+  "updated": "2026-12-01 14:30",
   "topic": {
     "key": "interest-rates-yields",
     "name": {
@@ -434,5 +434,5 @@
     "fr": "Pour cent",
     "it": "Percento"
   },
-  "fetched_utc": "2026-11-03 08:28:10"
+  "fetched_utc": "2026-12-02 08:38:04"
 }

@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-01T14:26:59Z",
+  "ts": "2026-12-02T08:38:07Z",
   "alert_after_days": 3,
   "skips": [
     {
@@ -7,28 +7,28 @@
       "error": "no master link for PX table px-x-0602000000_101",
       "route": "alarm",
       "escalated": false,
-      "consecutive_days": 5
+      "consecutive_days": 6
     },
     {
       "id": "ch_fso_vacancies",
       "error": "HTTP 400 Bad Request.",
       "route": "alarm",
       "escalated": false,
-      "consecutive_days": 5
+      "consecutive_days": 6
     },
     {
       "id": "ch_fso_jobs_sex",
       "error": "HTTP 400 Bad Request.",
       "route": "alarm",
       "escalated": false,
-      "consecutive_days": 5
+      "consecutive_days": 6
     },
     {
       "id": "ch_fso_besta_outlook",
       "error": "HTTP 400 Bad Request.",
       "route": "alarm",
       "escalated": false,
-      "consecutive_days": 5
+      "consecutive_days": 6
     }
   ]
 }

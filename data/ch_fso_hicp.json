@@ -18,7 +18,7 @@
   },
   "license": "eurostat",
   "frequency": "monthly",
-  "updated": "2026-11-18",
+  "updated": "2026-12-01",
   "dimensions": {
     "coicop": {
       "label": {
@@ -175,5 +175,5 @@
     "fr": "Indice (2015 = 100)",
     "it": "Indice (2015 = 100)"
   },
-  "fetched_utc": "2026-12-01 08:32:54"
+  "fetched_utc": "2026-12-02 08:38:05"
 }
