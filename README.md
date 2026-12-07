@@ -99,7 +99,7 @@ data current* — so a provider outage reddens only the middle one:
 A hard workflow failure opens a rolling `etl-failure` issue.
 
 <!-- DATA-HEALTH:START -->
-**ETL health** (run 2026-12-06):
+**ETL health** (run 2026-12-07):
 - 🟢 **Pipeline** — our ETL ran to completion
 - 🔴 **Run-through (upstream)** — 4 source(s) not fetched (provider-side; data kept)
 - 🟢 **Recently updated** — 71 of 71 datasets fresh

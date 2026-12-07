@@ -5,7 +5,7 @@
     "Tourismusregion"
   ],
   "start": "2005-01-01",
-  "end": "2026-09-01",
+  "end": "2026-10-01",
   "title": {
     "en": "Hotel overnight stays",
     "de": "Hotellogiernächte",
@@ -217,5 +217,5 @@
     "fr": "Nombre de nuitées",
     "it": "Numero di pernottamenti"
   },
-  "fetched_utc": "2026-12-06 08:22:12"
+  "fetched_utc": "2026-12-07 08:30:37"
 }
