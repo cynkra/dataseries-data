@@ -24,7 +24,7 @@
   },
   "license": "fso",
   "frequency": "monthly",
-  "updated": "2026-11-05",
+  "updated": "2026-12-07",
   "dimensions": {
     "Tourismusregion": {
       "label": {
@@ -217,5 +217,5 @@
     "fr": "Nombre de nuitées",
     "it": "Numero di pernottamenti"
   },
-  "fetched_utc": "2026-12-07 08:30:37"
+  "fetched_utc": "2026-12-08 08:24:28"
 }
