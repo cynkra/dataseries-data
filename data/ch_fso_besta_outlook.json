@@ -5,13 +5,7 @@
     "Wirtschaftsabteilung"
   ],
   "start": "2004-01-01",
-  "end": "2026-04-01",
-  "title": {
-    "en": "Employment outlook",
-    "de": "Beschäftigungsaussichten",
-    "fr": "Perspectives d'emploi",
-    "it": "Prospettive occupazionali"
-  },
+  "end": "2026-07-01",
   "source": {
     "name": {
       "en": "Swiss Federal Statistical Office (FSO)",
@@ -19,12 +13,21 @@
       "fr": "Office fédéral de la statistique (OFS)",
       "it": "Ufficio federale di statistica (UST)"
     },
-    "url": "https://www.pxweb.bfs.admin.ch/pxweb/en/px-x-0602000000_105",
+    "url": "https://www.bfs.admin.ch/asset/en/px-x-0602000000_105",
     "key": "fso"
   },
   "license": "fso",
   "frequency": "quarterly",
-  "updated": "2026-08-27",
+  "topic": {
+    "key": "labour",
+    "name": {
+      "en": "Labour",
+      "de": "Arbeit",
+      "fr": "Travail",
+      "it": "Lavoro"
+    }
+  },
+  "updated": "2026-11-26",
   "dimensions": {
     "Wirtschaftsabteilung": {
       "label": {
@@ -45,16 +48,16 @@
         },
         "5-43": {
           "label": {
-            "en": "Sector II",
-            "de": "SEKTOR II",
-            "fr": "Secteur II",
-            "it": "Settore II"
+            "en": "Secondary sector",
+            "de": "Sekundärer Sektor",
+            "fr": "Secteur secondaire",
+            "it": "Settore secondario"
           },
           "data": true
         },
         "10-33": {
           "label": {
-            "en": "Manufactury",
+            "en": "Manufacturing",
             "de": "Verarbeitendes Gewerbe/Herstellung von Waren",
             "fr": "Industrie manufacturière",
             "it": "Attività manifatturiere"
@@ -72,10 +75,10 @@
         },
         "26": {
           "label": {
-            "en": "Manufacture of computer, electronic and optical products, watches and clocks",
+            "en": "Manufacture of computer, electronic and optical products; watches and clocks",
             "de": "Herstellung von Datenverarbeitungsgeräten und Uhren",
-            "fr": "Fabrication de produits électroniques, horlogerie",
-            "it": "Fabbricazione di prodotti di elettronica, orologeria"
+            "fr": "Fabrication de produits informatiques et électroniques; horlogerie",
+            "it": "Fabbricazione di computer e prodotti di elettronica; orologi"
           },
           "data": true
         },
@@ -84,7 +87,7 @@
             "en": "Manufacture of machinery and equipment n.e.c.",
             "de": "Maschinenbau",
             "fr": "Fabrication de machines et équipements n.c.a",
-            "it": "Fabbricazione di macchinari e app. n.c.a"
+            "it": "Fabbricazione di macchinari e apparecchiature n.c.a"
           },
           "data": true
         },
@@ -99,34 +102,34 @@
         },
         "45-96": {
           "label": {
-            "en": "Sector III",
-            "de": "SEKTOR III",
-            "fr": "Secteur III",
-            "it": "Settore III"
+            "en": "Services",
+            "de": "Dienstleistungen",
+            "fr": "Services",
+            "it": "Servizi"
           },
           "data": true
         },
         "45-47": {
           "label": {
-            "en": "Trade and repair of motor vehicles and motorcycles",
-            "de": "Handel, Instandhaltung und Rep. von Kraftfahrzeugen",
-            "fr": "Commerce, réparation d’automobiles et de motocycles",
-            "it": "Commercio all'ingrosso e riparazione"
+            "en": "Wholesale and retail trade; repair of motor vehicles and motorcycles",
+            "de": "Handel; Instandhaltung und Reparatur von Motorfahrzeuge",
+            "fr": "Commerce; réparation d'automobiles et de motocycles",
+            "it": "Commercio all'ingrosso e al dettaglio; riparazione di autoveicoli e motocicli"
           },
           "data": true
         },
         "49-53": {
           "label": {
-            "en": "Transport and stockage",
+            "en": "Transportation and storage",
             "de": "Verkehr und Lagerei",
-            "fr": "Transport et entreposage",
+            "fr": "Transports et entreposage",
             "it": "Trasporto e magazzinaggio"
           },
           "data": true
         },
         "55-56": {
           "label": {
-            "en": "Hotels and gastronomy",
+            "en": "Accommodation and food service activities",
             "de": "Gastgewerbe/Beherbergung und Gastronomie",
             "fr": "Hébergement et restauration",
             "it": "Servizi di alloggio e di ristorazione"
@@ -135,7 +138,7 @@
         },
         "58-63": {
           "label": {
-            "en": "IT and communications",
+            "en": "Information and communication",
             "de": "Information und Kommunikation",
             "fr": "Information et communication",
             "it": "Servizi di informazione e comunicazione"
@@ -145,7 +148,7 @@
         "62-63": {
           "label": {
             "en": "IT and other information services",
-            "de": "Informationstechnologische und Informationsdienstl.",
+            "de": "Informationstechnologische und Informationsdienstleistungen",
             "fr": "Activités informatiques et services d’information",
             "it": "Attività informatiche e altri servizi informativi"
           },
@@ -153,9 +156,9 @@
         },
         "64-66": {
           "label": {
-            "en": "Finance and assurance",
-            "de": "Erbringung von Finanz- und Versicherungsdienstl.",
-            "fr": "Activités financières et d’assurance",
+            "en": "Financial and insurance activities",
+            "de": "Erbringung von Finanz- und Versicherungsdienstleistungen",
+            "fr": "Activités financières et d'assurance",
             "it": "Attività finanziarie e assicurative"
           },
           "data": true
@@ -163,16 +166,16 @@
         "68-75": {
           "label": {
             "en": "Real estate and scientific service activities",
-            "de": "Grundstk- u. Wohn.wesen, freiberufl., wiss., techn. Dienstl.",
-            "fr": "Act. Immobilières et act. spécialisées",
-            "it": "Attività immob., prof., scientifiche e tecniche"
+            "de": "Grundstücks- und Wohnungswesen, freiberufliche, wissenschaftliche, technische Dienstleistungen",
+            "fr": "Activités immobilières et activités spécialisées",
+            "it": "Attività immobiliari, professionali, scientifiche e tecniche"
           },
           "data": true
         },
         "77-82": {
           "label": {
             "en": "Administrative and support service activities",
-            "de": "Erbringung von sonstigen wirtschaftlichen Dienstl.",
+            "de": "Erbringung von sonstigen wirtschaftlichen Dienstleistungen",
             "fr": "Activités de services administratifs et de soutien",
             "it": "Attività amministrative e di servizi di supporto"
           },
@@ -181,7 +184,7 @@
         "84": {
           "label": {
             "en": "Public administration",
-            "de": "Öffentliche Verwaltung",
+            "de": "ÖFfentliche Verwaltung",
             "fr": "Administration publique",
             "it": "Amministrazione pubblica"
           },
@@ -198,7 +201,7 @@
         },
         "86-88": {
           "label": {
-            "en": "Health and social work activities",
+            "en": "Human health and social work activities",
             "de": "Gesundheits- und Sozialwesen",
             "fr": "Santé humaine et action sociale",
             "it": "Sanità e assistenza sociale"
@@ -207,10 +210,10 @@
         },
         "90-96": {
           "label": {
-            "en": "Arts and amusement",
-            "de": "Kunst, Unterhaltung u. Erholung, sonstige Dienstl.",
-            "fr": "Arts, spectacles..., autres act. de services",
-            "it": "Att. artist., di divertim. e Altre att. di serv."
+            "en": "Arts, entertainment and recreation; other service activities",
+            "de": "Kunst, Unterhaltung und Erholung, sonstige Dienstleistungen",
+            "fr": "Arts, spectacles, autres activités de services",
+            "it": "Attività artistiche, di divertimento e altre attività di servizi"
           },
           "data": true
         }
@@ -244,15 +247,6 @@
       }
     }
   },
-  "topic": {
-    "key": "labour",
-    "name": {
-      "en": "Labour",
-      "de": "Arbeit",
-      "fr": "Travail",
-      "it": "Lavoro"
-    }
-  },
   "concept": {
     "en": "Labour / Employment outlook",
     "leaf": {
@@ -263,6 +257,12 @@
     }
   },
   "canonical": true,
+  "title": {
+    "en": "Employment outlook",
+    "de": "Beschäftigungsaussichten",
+    "fr": "Perspectives d'emploi",
+    "it": "Prospettive occupazionali"
+  },
   "split": "Wirtschaftsabteilung",
   "single_select": [],
   "default_transform": "level",
@@ -281,5 +281,5 @@
     "fr": "Indice",
     "it": "Indice"
   },
-  "fetched_utc": "2026-11-26 08:26:52"
+  "fetched_utc": "2026-12-09 17:48:09"
 }

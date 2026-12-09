@@ -7,14 +7,8 @@
     "Beschäftigungsgrad",
     "Geschlecht"
   ],
-  "start": "1995-07-01",
-  "end": "2026-04-01",
-  "title": {
-    "en": "Jobs by region, sector and sex",
-    "de": "Beschäftigte nach Region, Sektor und Geschlecht",
-    "fr": "Emplois par région, secteur et sexe",
-    "it": "Impieghi per regione, settore e sesso"
-  },
+  "start": "1991-07-01",
+  "end": "2026-07-01",
   "source": {
     "name": {
       "en": "Swiss Federal Statistical Office (FSO)",
@@ -22,19 +16,19 @@
       "fr": "Office fédéral de la statistique (OFS)",
       "it": "Ufficio federale di statistica (UST)"
     },
-    "url": "https://www.pxweb.bfs.admin.ch/pxweb/en/px-x-0602000000_102",
+    "url": "https://www.bfs.admin.ch/asset/en/px-x-0602000000_102",
     "key": "fso"
   },
   "license": "fso",
   "frequency": "quarterly",
-  "updated": "2026-08-27",
+  "updated": "2026-11-26",
   "dimensions": {
     "Grossregion": {
       "label": {
         "en": "Major region",
         "de": "Grossregion",
         "fr": "Grande région",
-        "it": "Grande Regione"
+        "it": "Grande regione"
       },
       "levels": {
         "0": {
@@ -132,28 +126,28 @@
       "levels": {
         "TOT": {
           "label": {
-            "en": "Sectors 2-3",
-            "de": "Sektoren 2-3",
-            "fr": "Secteurs 2-3",
-            "it": "Settori 2-3"
+            "en": "Industry, construction and services",
+            "de": "Industrie, Bauwesen und Dienstleistungen",
+            "fr": "Industrie, construction et services",
+            "it": "Industria, costruzione e servizi"
           },
           "data": true
         },
         "2": {
           "label": {
-            "en": "Sector 2",
-            "de": "Sektor 2",
-            "fr": "Secteur 2",
-            "it": "Settore 2"
+            "en": "Secondary sector",
+            "de": "Sekundärer Sektor",
+            "fr": "Secteur secondaire",
+            "it": "Settore secondario"
           },
           "data": true
         },
         "3": {
           "label": {
-            "en": "Sector 3",
-            "de": "Sektor 3",
-            "fr": "Secteur 3",
-            "it": "Settore 3"
+            "en": "Services",
+            "de": "Dienstleistungen",
+            "fr": "Services",
+            "it": "Servizi"
           },
           "data": true
         }
@@ -161,33 +155,33 @@
     },
     "Beschäftigungsgrad": {
       "label": {
-        "en": "Employment rate",
+        "en": "Occupation rate",
         "de": "Beschäftigungsgrad",
         "fr": "Taux d'occupation",
-        "it": "Grado di occupazione"
+        "it": "Tasso di occupazione"
       },
       "levels": {
         "TOT": {
           "label": {
-            "en": "Employment rate - total",
-            "de": "Beschäftigungsgrad - Total",
-            "fr": "Taux d'occupation - total",
-            "it": "Grado di occupazione - totale"
+            "en": "Full-time and part-time",
+            "de": "Vollzeit und Teilzeit",
+            "fr": "Plein temps et temps partiel",
+            "it": "Tempo pieno e tempo parziale"
           },
           "data": true
         },
         "1": {
           "label": {
-            "en": "Full time",
-            "de": "Vollzeit",
-            "fr": "Plein temps",
-            "it": "Tempo pieno"
+            "en": "90% to 100% (full-time)",
+            "de": "90% bis 100% (Vollzeit)",
+            "fr": "90% à 100% (plein temps)",
+            "it": "90% a 100% (tempo pieno)"
           },
           "data": true
         },
         "2": {
           "label": {
-            "en": "Part time",
+            "en": "Part-time",
             "de": "Teilzeit",
             "fr": "Temps partiel",
             "it": "Tempo parziale"
@@ -214,10 +208,10 @@
         },
         "4.1": {
           "label": {
-            "en": "Full time equivalents, seasonally adjusted",
-            "de": "Vollzeitäquivalente, saisonbereinigt",
-            "fr": "Equivalents plein temps, désaisonnalisés",
-            "it": "Equivalenti a tempo pieno, destagionalizzati"
+            "en": "Full time equivalents - seasonally adjusted",
+            "de": "Vollzeitäquivalente - saisonbereinigt",
+            "fr": "Equivalents plein temps - désaisonnalisé",
+            "it": "Equivalenti a tempo pieno - destagionalizzato"
           },
           "data": true
         }
@@ -225,7 +219,7 @@
     },
     "Geschlecht": {
       "label": {
-        "en": "Gender",
+        "en": "Sex",
         "de": "Geschlecht",
         "fr": "Sexe",
         "it": "Sesso"
@@ -233,28 +227,28 @@
       "levels": {
         "TOT": {
           "label": {
-            "en": "Gender - total",
-            "de": "Geschlecht - Total",
-            "fr": "Sexe - total",
-            "it": "Sesso - totale"
+            "en": "Total",
+            "de": "Total",
+            "fr": "Total",
+            "it": "Totale"
           },
           "data": true
         },
         "1": {
           "label": {
-            "en": "Man",
-            "de": "Mann",
-            "fr": "Homme",
-            "it": "Uomo"
+            "en": "Male",
+            "de": "Männlich",
+            "fr": "Masculin",
+            "it": "Maschile"
           },
           "data": true
         },
         "2": {
           "label": {
-            "en": "Woman",
-            "de": "Frau",
-            "fr": "Femme",
-            "it": "Donna"
+            "en": "Female",
+            "de": "Weiblich",
+            "fr": "Féminin",
+            "it": "Femminile"
           },
           "data": true
         }
@@ -280,6 +274,12 @@
     }
   },
   "canonical": false,
+  "title": {
+    "en": "Jobs by region, sector and sex",
+    "de": "Beschäftigte nach Region, Sektor und Geschlecht",
+    "fr": "Emplois par région, secteur et sexe",
+    "it": "Impieghi per regione, settore e sesso"
+  },
   "split": "Geschlecht",
   "single_select": "Beschäftigungsgrad",
   "default_transform": "level",
@@ -301,5 +301,5 @@
     "fr": "Nombre d'emplois ou équivalents plein temps",
     "it": "Numero di impieghi o equivalenti a tempo pieno"
   },
-  "fetched_utc": "2026-11-26 08:26:52"
+  "fetched_utc": "2026-12-09 17:48:09"
 }

@@ -5,13 +5,7 @@
     "Wirtschaftsabteilung"
   ],
   "start": "1991-07-01",
-  "end": "2026-04-01",
-  "title": {
-    "en": "Jobs by economic division",
-    "de": "Beschäftigte nach Wirtschaftsabteilung",
-    "fr": "Emplois par division économique",
-    "it": "Impieghi per divisione economica"
-  },
+  "end": "2026-07-01",
   "source": {
     "name": {
       "en": "Swiss Federal Statistical Office (FSO)",
@@ -24,211 +18,211 @@
   },
   "license": "fso",
   "frequency": "quarterly",
-  "updated": "2026-08-27",
+  "updated": "2026-11-26",
   "dimensions": {
     "Wirtschaftsabteilung": {
       "label": {
+        "en": "Economic division",
         "de": "Wirtschaftsabteilung",
         "fr": "Division économique",
-        "it": "Divisione economica",
-        "en": "Economic division"
+        "it": "Divisione economica"
       },
       "levels": {
         "5-96": {
           "label": {
+            "en": "Total",
             "de": "Total",
             "fr": "Total",
-            "it": "Totale",
-            "en": "Total"
+            "it": "Totale"
           },
           "data": true
         },
         "5-43": {
           "label": {
-            "de": "Sektor II",
-            "fr": "Secteur II",
-            "it": "Settore II",
-            "en": "Sector II"
+            "en": "Secondary sector",
+            "de": "Sekundärer Sektor",
+            "fr": "Secteur secondaire",
+            "it": "Settore secondario"
           },
           "data": true
         },
         "5-9": {
           "label": {
+            "en": "Mining and quarrying",
             "de": "Bergbau und Gewinnung von Steinen und Erden",
             "fr": "Industries extractives",
-            "it": "Attività estrattive",
-            "en": "Mining and quarrying"
+            "it": "Attività estrattiva"
           },
           "data": true
         },
         "10-33": {
           "label": {
+            "en": "Manufacturing",
             "de": "Verarbeitendes Gewerbe/Herstellung von Waren",
             "fr": "Industrie manufacturière",
-            "it": "Attività manifatturiere",
-            "en": "Manufactury"
+            "it": "Attività manifatturiere"
           },
           "data": true
         },
         "10-12": {
           "label": {
-            "de": "Herstellung von Nahrungsmitteln und Tabakerz.",
+            "en": "Manufacture of food and tobacco products",
+            "de": "Herstellung von Nahrungsmitteln und Tabakerzeugnissen",
             "fr": "Industries alimentaires et du tabac",
-            "it": "Industrie alimentari e del tabacco",
-            "en": "Manufacture of food and tobacco products"
+            "it": "Industrie alimentari e del tabacco"
           },
           "data": true
         },
         "13-15": {
           "label": {
+            "en": "Manufacture of textiles and apparel",
             "de": "Herstellung von Textilien und Bekleidung",
             "fr": "Industries du textile et de l’habillement",
-            "it": "Fabbricazione di tessili e abbigliamento",
-            "en": "Manufacture of textiles and apparel"
+            "it": "Fabbricazione di tessili e abbligliamento"
           },
           "data": true
         },
         "16-18": {
           "label": {
-            "de": "Herstellung von Holzwaren, Papier und Druckerz.",
-            "fr": "Industries du bois et du papier , imprimerie",
-            "it": "Industria del legno, fabbricazione della carta e stampa",
-            "en": "Manufacture of wood and paper products, and printing"
+            "en": "Manufacture of wood and paper products, and printing",
+            "de": "Herstellung von Holzwaren, Papier und Druckerzeugnissen",
+            "fr": "Industries du bois et du papier ; imprimerie",
+            "it": "Industria del legno, industria della carta e stampa"
           },
           "data": true
         },
         "19-20": {
           "label": {
-            "de": "Kokerei, Mineralölverarb. u. Herstel. von chem. Erz.",
+            "en": "Manufacture of coke, chemicals and chemical products",
+            "de": "Kokerei, Mineralölverarbeitung und Herstellung von chemischen Erzeugnissen",
             "fr": "Cokéfaction, raffinage et industrie chimique",
-            "it": "Fabbricazione di coke e industria chimica",
-            "en": "Manufacture of coke, chemicals and chemical products"
+            "it": "Fabbricazione di coke e industria chimica"
           },
           "data": true
         },
         "21": {
           "label": {
+            "en": "Manufacture of pharmaceutical products",
             "de": "Herstellung von pharmazeutischen Erzeugnissen",
             "fr": "Industrie pharmaceutique",
-            "it": "Industria farmaceutica",
-            "en": "Manufacture of pharmaceutical products"
+            "it": "Industria farmaceutica"
           },
           "data": true
         },
         "22-23": {
           "label": {
+            "en": "Manufacture of rubber and plastics products",
             "de": "Herstellung von Gummi- und Kunststoffwaren",
             "fr": "Industries du caoutchouc et du plastique",
-            "it": "Fabbricazione di articoli in gomma e in materie plastiche",
-            "en": "Manufacture of rubber and plastics products"
+            "it": "Industria d'articoli in gomma e in materie plastiche"
           },
           "data": true
         },
         "24-25": {
           "label": {
+            "en": "Manufacture of metal products",
             "de": "Herstellung von Metallerzeugnissen",
             "fr": "Fabrication de produits métalliques",
-            "it": "Fabbricazione di prodotti in metallo",
-            "en": "Manufacture of metal products"
+            "it": "Fabbricazione di prodotti in metallo"
           },
           "data": true
         },
         "26": {
           "label": {
+            "en": "Manufacture of computer, electronic and optical products; watches and clocks",
             "de": "Herstellung von Datenverarbeitungsgeräten und Uhren",
-            "fr": "Fabrication de produits électroniques, horlogerie",
-            "it": "Fabbricazione di prodotti di elettronica, orologeria",
-            "en": "Manufacture of computer, electronic and optical products, watches and clocks"
+            "fr": "Fabrication de produits informatiques et électroniques; horlogerie",
+            "it": "Fabbricazione di computer e prodotti di elettronica; orologi"
           },
           "data": true
         },
         "27": {
           "label": {
+            "en": "Manufacture of electrical equipment",
             "de": "Herstellung von elektrischen Ausrüstungen",
             "fr": "Fabrication d’équipements électriques",
-            "it": "Fabbricazione di apparecchiature elettriche",
-            "en": "Manufacture of electrical equipment"
+            "it": "Fabbricazione di apparecchi elettrici"
           },
           "data": true
         },
         "28": {
           "label": {
+            "en": "Manufacture of machinery and equipment n.e.c.",
             "de": "Maschinenbau",
             "fr": "Fabrication de machines et équipements n.c.a",
-            "it": "Fabbricazione di macchinari e app. n.c.a",
-            "en": "Manufacture of machinery and equipment n.e.c."
+            "it": "Fabbricazione di macchinari e apparecchiature n.c.a"
           },
           "data": true
         },
         "29-30": {
           "label": {
+            "en": "Manufacture of transport equipment",
             "de": "Fahrzeugbau",
             "fr": "Fabrication de matériels de transport",
-            "it": "Fabbricazione di mezzi di trasporto",
-            "en": "Manufacture of transport equipment"
+            "it": "Fabbricazione di mezzi di trasporto"
           },
           "data": true
         },
         "31-33": {
           "label": {
-            "de": "Sonstige Herstellung von Waren, Rep. und Inst.",
-            "fr": "Autres industries manufacturières, rép. et inst.",
-            "it": "Altre attività manifatturiere, riparazione e installazione",
-            "en": "Other manufacturing, repair and installation"
+            "en": "Other manufacturing, repair and installation",
+            "de": "Sonstige Herstellung von Waren, Reparatur und Installation",
+            "fr": "Autres industries manufacturières; réparation et installation",
+            "it": "Altre attività manifatturiere, riparazione e installazione"
           },
           "data": true
         },
         "35": {
           "label": {
+            "en": "Electricity, gas, steam and air-conditioning supply",
             "de": "Energieversorgung",
-            "fr": "Production et distribution d’énergie",
-            "it": "Fornitura di energia elettrica",
-            "en": "Electricity, gas, steam and air-conditioning supply"
+            "fr": "Production et distribution d'électricité, de gaz, de vapeur et d'air conditionné",
+            "it": "Fornitura di energia elettrica, gas, vapore e aria condizionata"
           },
           "data": true
         },
         "36-39": {
           "label": {
-            "de": "Wasserversorgung, Beseitigung von Umweltverschmutz.",
-            "fr": "Production et distr. d’eau, gestion des déchets",
-            "it": "Fornitura di acqua, trattamento dei rifiuti",
-            "en": "Water supply, waste management"
+            "en": "Water supply; sewerage, waste management and remediation activities",
+            "de": "Wasserversorgung; Abwasser- und Abfallentsorgung und Beseitigung von Umweltverschmutzungen",
+            "fr": "Production et distribution d'eau; assainissement, gestion des déchets et de pollution",
+            "it": "Forniture di acqua; reti fognarie, attività di trattamento dei rifiuti e risanamento"
           },
           "data": true
         },
         "41-43": {
           "label": {
+            "en": "Construction",
             "de": "Baugewerbe/Bau",
             "fr": "Construction",
-            "it": "Costruzioni",
-            "en": "Construction"
+            "it": "Costruzioni"
           },
           "data": true
         },
         "41-42": {
           "label": {
+            "en": "Construction of buildings and civil engineering",
             "de": "Hoch- und Tiefbau",
             "fr": "Construction de bâtiments et génie civil",
-            "it": "Costruzioni di edifici",
-            "en": "Construction of buildings and Civil engineering"
+            "it": "Construzioni di edifici"
           },
           "data": true
         },
         "43": {
           "label": {
-            "de": "Sonstiges Ausbaugewerbe",
+            "en": "Specialised construction activities",
+            "de": "Sonstiges Baugewerbe",
             "fr": "Travaux de construction spécialisés",
-            "it": "Lavori di costruzione specializzati",
-            "en": "Specialised construction activities"
+            "it": "Lavori di costruzione specializzati"
           },
           "data": true
         },
         "45-96": {
           "label": {
-            "de": "Sektor III",
-            "fr": "Secteur III",
-            "it": "Settore III",
-            "en": "Sector III"
+            "en": "Services",
+            "de": "Dienstleistungen",
+            "fr": "Services",
+            "it": "Servizi"
           },
           "data": true
         },
@@ -243,334 +237,334 @@
         },
         "45": {
           "label": {
+            "en": "Trade and repair of motor vehicles and motorcycles",
             "de": "Handel und Reparatur von Motorfahrzeugen",
-            "fr": "Commerce et rép. d’automobiles et de motocycles",
-            "it": "Commercio e riparazione di autoveicoli e motocicli",
-            "en": "Trade and repair of motor vehicles and motorcycles"
+            "fr": "Commerce et réparation d’automobiles et de motocycles",
+            "it": "Commercio e riparazione di autoveicoli e motocicli"
           },
           "data": true
         },
         "46": {
           "label": {
+            "en": "Wholesale trade",
             "de": "Grosshandel",
             "fr": "Commerce de gros",
-            "it": "Commercio all’ingrosso",
-            "en": "Wholesale trade"
+            "it": "Commercio all'ingrosso"
           },
           "data": true
         },
         "47": {
           "label": {
+            "en": "Retail trade",
             "de": "Detailhandel",
             "fr": "Commerce de détail",
-            "it": "Commercio al dettaglio",
-            "en": "Retail trade"
+            "it": "Commercio al dettaglio"
           },
           "data": true
         },
         "49-53": {
           "label": {
+            "en": "Transportation and storage",
             "de": "Verkehr und Lagerei",
-            "fr": "Transport et entreposage",
-            "it": "Trasporto e magazzinaggio",
-            "en": "Transport and stockage"
+            "fr": "Transports et entreposage",
+            "it": "Trasporto e magazzinaggio"
           },
           "data": true
         },
         "49": {
           "label": {
+            "en": "Land transport and transport via pipelines",
             "de": "Landverkehr und Transport in Rohrfernleitungen",
             "fr": "Transports terrestres et transport par conduites",
-            "it": "Trasporto terrestre e trasporto mediante condotte",
-            "en": "Land transport and transport via pipelines"
+            "it": "Trasporto terrestre e trasporto mediante condotte"
           },
           "data": true
         },
         "50-51": {
           "label": {
+            "en": "Water transport and Air transport",
             "de": "Schifffahrt und Luftfahrt",
             "fr": "Transports par eau, transports aériens",
-            "it": "Trasporti marittimi e trasporto aereo",
-            "en": "Water transport and Air transport"
+            "it": "Trasporto marittimi e trasporto aerio"
           },
           "data": true
         },
         "52": {
           "label": {
-            "de": "Lagerei sowie Erbring. v. sonst. Dienstl. für den Verk.",
+            "en": "Warehousing and support activities for transportation",
+            "de": "Lagerei sowie Erbringung von sonstigen Dienstleistungen für den Verkehr",
             "fr": "Entreposage et services auxiliaires des transports",
-            "it": "Magazzinaggio e attività di supporto ai trasporti",
-            "en": "Warehousing and support activities for transportation"
+            "it": "Magazzinaggio e attività di supporto ai trasporti"
           },
           "data": true
         },
         "53": {
           "label": {
+            "en": "Postal and courier activities",
             "de": "Post-, Kurier- und Expressdienste",
             "fr": "Activités de poste et de courrier",
-            "it": "Servizi postali e attività di corriere",
-            "en": "Postal and courier activities"
+            "it": "Servizi postali e attività di corriere"
           },
           "data": true
         },
         "55-56": {
           "label": {
+            "en": "Accommodation and food service activities",
             "de": "Gastgewerbe/Beherbergung und Gastronomie",
             "fr": "Hébergement et restauration",
-            "it": "Servizi di alloggio e di ristorazione",
-            "en": "Hotels and gastronomy"
+            "it": "Servizi di alloggio e di ristorazione"
           },
           "data": true
         },
         "55": {
           "label": {
+            "en": "Accommodation",
             "de": "Beherbergung",
             "fr": "Hébergement",
-            "it": "Servizi di alloggio",
-            "en": "Accommodation"
+            "it": "Servizi di alloggio"
           },
           "data": true
         },
         "56": {
           "label": {
+            "en": "Food and beverage service activities",
             "de": "Gastronomie",
             "fr": "Restauration",
-            "it": "Attività di servizi di ristorazione",
-            "en": "Food and beverage service activities"
+            "it": "Attività di servizi di ristorazione"
           },
           "data": true
         },
         "58-63": {
           "label": {
+            "en": "Information and communication",
             "de": "Information und Kommunikation",
             "fr": "Information et communication",
-            "it": "Servizi di informazione e comunicazione",
-            "en": "IT and communications"
+            "it": "Servizi di informazione e comunicazione"
           },
           "data": true
         },
         "58-60": {
           "label": {
-            "de": "Verlagswesen, audiovisuelle Medien und Rundfunk",
-            "fr": "Édition, audiovisuel et diffusion",
-            "it": "Editoria, audiovisivi e attività radiotelevisive",
-            "en": "Publishing, audiovisual and broadcasting activities"
+            "en": "Publishing, motion picture, video, television programme production; sound recording, programming and broadcasting activities",
+            "de": "Verlagswesen, Film-, Video- und Fernsehprogrammproduktion; Tonaufnahmen, Programmierung und Rundfunkaktivitäten",
+            "fr": "Édition, production cinématographique, vidéo, production de programmes télévisés ; enregistrement sonore, programmation et activités de radiodiffusion",
+            "it": "Editoria, produzione cinematografica, video, programmi televisivi; registrazione sonora, programmazione e attività di trasmissione"
           },
           "data": true
         },
         "61": {
           "label": {
+            "en": "Telecommunications",
             "de": "Telekommunikation",
             "fr": "Télécommunications",
-            "it": "Telecomunicazioni",
-            "en": "Telecommunications"
+            "it": "Telecommunicazioni"
           },
           "data": true
         },
         "62-63": {
           "label": {
-            "de": "Informationstechnologische und Informationsdienstl.",
+            "en": "IT and other information services",
+            "de": "Informationstechnologische und Informationsdienstleistungen",
             "fr": "Activités informatiques et services d’information",
-            "it": "Attività informatiche e altri servizi informativi",
-            "en": "IT and other information services"
+            "it": "Attività informatiche e altri servizi informativi"
           },
           "data": true
         },
         "64-66": {
           "label": {
-            "de": "Erbringung von Finanz- und Versicherungsdienstl.",
-            "fr": "Activités financières et d’assurance",
-            "it": "Attività finanziarie e assicurative",
-            "en": "Finance and assurance"
+            "en": "Financial and insurance activities",
+            "de": "Erbringung von Finanz- und Versicherungsdienstleistungen",
+            "fr": "Activités financières et d'assurance",
+            "it": "Attività finanziarie e assicurative"
           },
           "data": true
         },
         "64": {
           "label": {
+            "en": "Financial service activities",
             "de": "Erbringung von Finanzdienstleistungen",
             "fr": "Activités des services financiers",
-            "it": "Prestazione di servizi finanziari",
-            "en": "Financial service activities"
+            "it": "Prestazione di servizi finanziari"
           },
           "data": true
         },
         "65": {
           "label": {
+            "en": "Insurance",
             "de": "Versicherungen",
             "fr": "Assurance",
-            "it": "Assicurazioni",
-            "en": "Insurance"
+            "it": "Assicurazioni"
           },
           "data": true
         },
         "66": {
           "label": {
-            "de": "Mit Finanz- u. Versicherungsdienstl. verb. Tätigk.",
-            "fr": "Activités aux. de services financiers et d’assurance",
-            "it": "Attività ausiliarie dei servizi finanziari e assicurazioni",
-            "en": "Activities auxiliary to financial services and insurance activities"
+            "en": "Activities auxiliary to financial services and insurance activities",
+            "de": "Mit Finanz- und Versicherungsdienstleistungen verbundene Tätigkeiten",
+            "fr": "Activités auxiliaires de services financiers et d’assurance",
+            "it": "Attività ausiliarie dei servizi finanziari e assicurazioni"
           },
           "data": true
         },
         "68": {
           "label": {
+            "en": "Real estate activities",
             "de": "Grundstücks- und Wohnungswesen",
             "fr": "Activités immobilières",
-            "it": "Attività immobiliari",
-            "en": "Real estate activities"
+            "it": "Attività immobiliari"
           },
           "data": true
         },
         "69-75": {
           "label": {
-            "de": "Erbringung von freiberufl., wissen. u. techn. Dienstl.",
+            "en": "Professional, scientific and technical activities",
+            "de": "Erbringung von freiberuflichen, wissenschaftlichen und technischen Dienstleistungen",
             "fr": "Activités spécialisées, scientifiques et techniques",
-            "it": "Attività professionali, scientifiche e tecniche",
-            "en": "Professional, scientific and technical activities"
+            "it": "Attività professionali, scientifiche e tecniche"
           },
           "data": true
         },
         "69": {
           "label": {
+            "en": "Legal and accounting activities",
             "de": "Rechts- und Steuerberatung, Wirtschaftsprüfung",
             "fr": "Activités juridiques et comptables",
-            "it": "Attività legali e contabilità",
-            "en": "Legal and accounting activities"
+            "it": "Attività legali e contabilità"
           },
           "data": true
         },
         "70": {
           "label": {
-            "de": "Unternehmensverwaltung u. -führung, Unternehmensber.",
-            "fr": "Activités des sièges sociaux , conseil de gestion",
-            "it": "Attività di sedi centrali, consulenza gestionale",
-            "en": "Activities of head offices, management consultancy activities"
+            "en": "Activities of head offices; management consultancy activities",
+            "de": "Unternehmensverwaltung und -führung; Unternehmensberatung",
+            "fr": "Activités des sièges sociaux ; conseil de gestion",
+            "it": "Attività di sedi centrali; consulenza gestionale"
           },
           "data": true
         },
         "71": {
           "label": {
+            "en": "Architectural and engineering activities",
             "de": "Architektur- und Ingenieurbüros",
             "fr": "Activités d’architecture et d’ingénierie",
-            "it": "Attività degli studi di architettura e d’ingegneria",
-            "en": "Architectural and engineering activities"
+            "it": "Attività degli studi di architettura e d'ingegneria"
           },
           "data": true
         },
         "72": {
           "label": {
+            "en": "Scientific research and development",
             "de": "Forschung und Entwicklung",
             "fr": "Recherche-développement scientifique",
-            "it": "Ricerca scientifica e sviluppo",
-            "en": "Scientific research and development"
+            "it": "Ricerca scientifica e sviluppo"
           },
           "data": true
         },
         "73-75": {
           "label": {
-            "de": "Sonstige freiberufl., wissen. und techn. Dienstl.",
-            "fr": "Autres activités spécialisées, scient. et techn.",
-            "it": "Altre attività professionali, scientifiche e tecniche",
-            "en": "Other professional, scientific and technical activities"
+            "en": "Other professional, scientific and technical activities",
+            "de": "Sonstige freiberufliche, wissenschaftliche und technische Tätigkeiten",
+            "fr": "Autres activités spécialisées, scientifiques et techniques",
+            "it": "Altre attività professionali, scientifiche e tecniche"
           },
           "data": true
         },
         "77-82": {
           "label": {
-            "de": "Erbringung von sonstigen wirtschaftlichen Dienstl.",
+            "en": "Administrative and support service activities",
+            "de": "Erbringung von sonstigen wirtschaftlichen Dienstleistungen",
             "fr": "Activités de services administratifs et de soutien",
-            "it": "Attività amministrative e di servizi di supporto",
-            "en": "Administrative and support service activities"
+            "it": "Attività amministrative e di servizi di supporto"
           },
           "data": true
         },
         "78": {
           "label": {
+            "en": "Employment activities",
             "de": "Vermittlung und Überlassung von Arbeitskräften",
-            "fr": "Activités liées à l’emploi",
-            "it": "Attività di ricerca, selezione, fornitura di personale",
-            "en": "Employment activities"
+            "fr": "Activités liées à l'emploi",
+            "it": "Attività di ricerca, selezione, fornitura di personale"
           },
           "data": true
         },
         "77+79-82": {
           "label": {
-            "de": "Erbringung von sonst. wirtschaftlichen Dienst. (ohne 78)",
-            "fr": "Activités de services administratifs (sans 78)",
-            "it": "Attività amministrative e di servizi di supporto (senza 78)",
-            "en": "Administrative and support service activities (without 78)"
+            "en": "Administrative and support service activities (except 78)",
+            "de": "Erbringung von sonstigen wirtschaftlichen Dienstleistungen (ohne 78)",
+            "fr": "Activités de services administratifs et de soutien (sans 78)",
+            "it": "Attività amministrative e di servizi di supporto (senza 78)"
           },
           "data": true
         },
         "84": {
           "label": {
-            "de": "Öffentliche Verwaltung",
+            "en": "Public administration",
+            "de": "ÖFfentliche Verwaltung",
             "fr": "Administration publique",
-            "it": "Amministrazione pubblica",
-            "en": "Public administration"
+            "it": "Amministrazione pubblica"
           },
           "data": true
         },
         "85": {
           "label": {
+            "en": "Education",
             "de": "Erziehung und Unterricht",
             "fr": "Enseignement",
-            "it": "Istruzione",
-            "en": "Education"
+            "it": "Istruzione"
           },
           "data": true
         },
         "86-88": {
           "label": {
+            "en": "Human health and social work activities",
             "de": "Gesundheits- und Sozialwesen",
             "fr": "Santé humaine et action sociale",
-            "it": "Sanità e assistenza sociale",
-            "en": "Health and social work activities"
+            "it": "Sanità e assistenza sociale"
           },
           "data": true
         },
         "86": {
           "label": {
+            "en": "Human health activities",
             "de": "Gesundheitswesen",
             "fr": "Activités pour la santé humaine",
-            "it": "Attività dei servizi sanitari",
-            "en": "Human health activities"
+            "it": "Attività dei servizi sanitari"
           },
           "data": true
         },
         "87": {
           "label": {
+            "en": "Residential care activities",
             "de": "Heime (ohne Erholungs- und Ferienheime)",
             "fr": "Hébergement médico-social et social",
-            "it": "Servizi di assistenza residenziale",
-            "en": "Residential care activities"
+            "it": "Servizi di assistenza residenziale"
           },
           "data": true
         },
         "88": {
           "label": {
+            "en": "Social work activities without accommodation",
             "de": "Sozialwesen (ohne Heime)",
             "fr": "Action sociale sans hébergement",
-            "it": "Assistenza sociale non residenziale",
-            "en": "Social work activities without accommodation"
+            "it": "Assistenza sociale non residenziale"
           },
           "data": true
         },
         "90-93": {
           "label": {
+            "en": "Arts, entertainment and recreation",
             "de": "Kunst, Unterhaltung und Erholung",
             "fr": "Arts, spectacles et activités récréatives",
-            "it": "Attività artistiche, di intratt. e divertimento",
-            "en": "Arts, entertainment and recreation"
+            "it": "Attività artistiche, di intrattenimento e divertimento"
           },
           "data": true
         },
         "94-96": {
           "label": {
+            "en": "Other service activities",
             "de": "Erbringung von sonstigen Dienstleistungen",
             "fr": "Autres activités de services",
-            "it": "Altre attività di servizi",
-            "en": "Other service activities"
+            "it": "Altre attività di servizi"
           },
           "data": true
         }
@@ -677,6 +671,12 @@
     "fr": "Emploi",
     "it": "Occupazione"
   },
+  "title": {
+    "en": "Jobs by economic division",
+    "de": "Beschäftigte nach Wirtschaftsabteilung",
+    "fr": "Emplois par division économique",
+    "it": "Impieghi per divisione economica"
+  },
   "keywords": {
     "en": "employment",
     "de": "Beschäftigung",
@@ -701,5 +701,5 @@
     "fr": "Nombre d'emplois",
     "it": "Numero di impieghi"
   },
-  "fetched_utc": "2026-11-26 08:26:52"
+  "fetched_utc": "2026-12-09 17:48:09"
 }

@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-09 14:25 UTC",
+  "checked": "2026-12-09 17:48 UTC",
   "counts": {
     "green": 71,
     "red": 0,
@@ -170,6 +170,50 @@
       "updated": "2026-12-07",
       "age_days": 69,
       "threshold_days": 165,
+      "status": "green"
+    },
+    {
+      "id": "ch_fso_besta",
+      "title": "Jobs by economic division",
+      "source": "Swiss Federal Statistical Office (FSO)",
+      "frequency": "quarterly",
+      "end": "2026-07-01",
+      "updated": "2026-11-26",
+      "age_days": 161,
+      "threshold_days": 435,
+      "status": "green"
+    },
+    {
+      "id": "ch_fso_vacancies",
+      "title": "Job vacancies",
+      "source": "Swiss Federal Statistical Office (FSO)",
+      "frequency": "quarterly",
+      "end": "2026-07-01",
+      "updated": "2026-11-26",
+      "age_days": 161,
+      "threshold_days": 435,
+      "status": "green"
+    },
+    {
+      "id": "ch_fso_jobs_sex",
+      "title": "Jobs by region, sector and sex",
+      "source": "Swiss Federal Statistical Office (FSO)",
+      "frequency": "quarterly",
+      "end": "2026-07-01",
+      "updated": "2026-11-26",
+      "age_days": 161,
+      "threshold_days": 435,
+      "status": "green"
+    },
+    {
+      "id": "ch_fso_besta_outlook",
+      "title": "Employment outlook",
+      "source": "Swiss Federal Statistical Office (FSO)",
+      "frequency": "quarterly",
+      "end": "2026-07-01",
+      "updated": "2026-11-26",
+      "age_days": 161,
+      "threshold_days": 435,
       "status": "green"
     },
     {
@@ -742,50 +786,6 @@
       "updated": "2026-12-01 14:30",
       "age_days": 38,
       "threshold_days": 165,
-      "status": "green"
-    },
-    {
-      "id": "ch_fso_besta",
-      "title": "Jobs by economic division",
-      "source": "Swiss Federal Statistical Office (FSO)",
-      "frequency": "quarterly",
-      "end": "2026-04-01",
-      "updated": "2026-08-27",
-      "age_days": 252,
-      "threshold_days": 435,
-      "status": "green"
-    },
-    {
-      "id": "ch_fso_vacancies",
-      "title": "Job vacancies",
-      "source": "Swiss Federal Statistical Office (FSO)",
-      "frequency": "quarterly",
-      "end": "2026-04-01",
-      "updated": "2026-08-27",
-      "age_days": 252,
-      "threshold_days": 435,
-      "status": "green"
-    },
-    {
-      "id": "ch_fso_jobs_sex",
-      "title": "Jobs by region, sector and sex",
-      "source": "Swiss Federal Statistical Office (FSO)",
-      "frequency": "quarterly",
-      "end": "2026-04-01",
-      "updated": "2026-08-27",
-      "age_days": 252,
-      "threshold_days": 435,
-      "status": "green"
-    },
-    {
-      "id": "ch_fso_besta_outlook",
-      "title": "Employment outlook",
-      "source": "Swiss Federal Statistical Office (FSO)",
-      "frequency": "quarterly",
-      "end": "2026-04-01",
-      "updated": "2026-08-27",
-      "age_days": 252,
-      "threshold_days": 435,
       "status": "green"
     }
   ]
