@@ -65,9 +65,9 @@ suppressPackageStartupMessages({
 
 # GET the structure once per language and return list(codelists = codelist_id ->
 # (code -> i18n label object), concepts = DSD dimension id -> i18n name). Only the
-# four enumerated codelists we publish are read; a failed non-en language skips
-# that language.
-.sdmx_codelists <- function(agency, flow, version) {
+# four enumerated codelists we publish are read (`codelists`, CH1.KEU's by
+# default); a failed non-en language skips that language.
+.sdmx_codelists <- function(agency, flow, version, codelists = .SDMX_DIM_CODELISTS) {
   url <- sprintf("%s/dataflow/%s/%s/%s?references=all", .SDMX_BASE, agency, flow, version)
   read_one <- function(lang) {
     resp <- .sdmx_get(url, "application/vnd.sdmx.structure+json",
@@ -75,7 +75,7 @@ suppressPackageStartupMessages({
     doc <- jsonlite::fromJSON(resp_body_string(resp), simplifyVector = FALSE)
     out <- list()
     for (cl in doc$data$codelists) {
-      if (!cl$id %in% .SDMX_DIM_CODELISTS) next
+      if (!cl$id %in% codelists) next
       lbls <- list()
       for (code in cl$codes) {
         nm <- code$name %||% code$names[[lang]] %||% code$names[[1]] %||% code$id

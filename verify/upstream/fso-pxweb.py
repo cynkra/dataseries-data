@@ -44,12 +44,6 @@ DATASETS = {
         select={"Jahr": "*", "Monat": [str(i) for i in range(1, 13)],
                 "Tourismusregion": "*", "Indikator": ["2"]},
         time=("month", "Jahr", "Monat"), noga=None),
-    "ch_fso_jobs_sex": dict(
-        table="px-x-0602000000_102", select="auto",
-        time=("quarter", "Quartal"), noga=None),
-    "ch_fso_vacancies": dict(
-        table="px-x-0602000000_103", select="auto",
-        time=("quarter", "Quartal"), noga="Wirtschaftsabteilung"),
 }
 
 

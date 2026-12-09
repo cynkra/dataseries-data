@@ -78,7 +78,77 @@ def pop(raw):
     return d[["nationality", "sex", "TIME_PERIOD", "OBS_VALUE"]]
 
 
+# BESTA (CH1.BESTA): SDMX codes mapped back to the codes of the retired PX tables
+# px-x-0602000000_101/102/103, which the published series ids keep.
+BESTA_NOGA = {
+    "B-S": "5-96", "B-F": "5-43", "B": "5-9", "C": "10-33", "10-12": "10-12",
+    "13-15": "13-15", "16-18": "16-18", "19_20": "19-20", "21": "21", "22_23": "22-23",
+    "24_25": "24-25", "26": "26", "27": "27", "28": "28", "29_30": "29-30",
+    "31-33": "31-33", "D": "35", "E": "36-39", "F": "41-43", "41_42": "41-42",
+    "43": "43", "G-S": "45-96", "G": "45-47", "45": "45", "46": "46", "47": "47",
+    "H": "49-53", "49": "49", "50_51": "50-51", "52": "52", "53": "53", "I": "55-56",
+    "55": "55", "56": "56", "J": "58-63", "58-60": "58-60", "61": "61",
+    "62_63": "62-63", "K": "64-66", "64": "64", "65": "65", "66": "66", "L": "68",
+    "L_M": "68-75", "M": "69-75", "69": "69", "70": "70", "71": "71", "72": "72",
+    "73-75": "73-75", "N": "77-82", "78": "78", "Nx78": "77+79-82", "O": "84",
+    "P": "85", "Q": "86-88", "86": "86", "87": "87", "88": "88", "R_S": "90-96",
+    "R": "90-93", "S": "94-96",
+}
+BESTA_VAC_NOGA = ["B-S", "B-F", "C", "24_25", "26", "28", "F", "G-S", "G", "H", "I", "J",
+                  "62_63", "K", "L_M", "Nx78", "O", "P", "Q", "R_S"]
+BESTA_REGION = {"CH0": "0", **{f"CH0{i}": str(i) for i in range(1, 8)}}
+BESTA_SECTOR = {"B-S": "TOT", "B-F": "2", "G-S": "3"}
+BESTA_OCC = {"0": "TOT", "1": "1", "6": "2", "7": "3", "8": "4", "10": "4.1"}
+BESTA_SEX = {"_T": "TOT", "1": "1", "2": "2"}
+BESTA_VAC = {"VAC_NBR": "1", "VAC_NBR_INDEX": "2", "VAC_RATE": "3"}
+
+
+def _inverse(m):
+    return {v: k for k, v in m.items()}
+
+
+def besta(raw):
+    d = raw[raw["NOGA"].isin(set(BESTA_NOGA) - {"L_M", "R_S"})].copy()
+    d["Wirtschaftsabteilung"] = d["NOGA"].map(BESTA_NOGA)
+    return d[["Wirtschaftsabteilung", "TIME_PERIOD", "OBS_VALUE"]]
+
+
+def jobs_sex(raw):
+    d = raw[raw["OCCUPATION_RATE"].isin(BESTA_OCC)].copy()
+    d["Grossregion"] = d["REGION"].map(BESTA_REGION)
+    d["Wirtschaftssektor"] = d["SECTOR"].map(BESTA_SECTOR)
+    d["Beschäftigungsgrad"] = d["OCCUPATION_RATE"].map(BESTA_OCC)
+    d["Geschlecht"] = d["SEX"].map(BESTA_SEX)
+    d = d.dropna(subset=["Grossregion", "Wirtschaftssektor", "Geschlecht"])
+    return d[["Grossregion", "Wirtschaftssektor", "Beschäftigungsgrad", "Geschlecht",
+              "TIME_PERIOD", "OBS_VALUE"]]
+
+
+def vacancies(raw):
+    d = raw[raw["INDICATOR_VAC"].isin(BESTA_VAC) & raw["NOGA"].isin(BESTA_VAC_NOGA)].copy()
+    d["Offene Stellen"] = d["INDICATOR_VAC"].map(BESTA_VAC)
+    d["Wirtschaftsabteilung"] = d["NOGA"].map(BESTA_NOGA)
+    return d[["Offene Stellen", "Wirtschaftsabteilung", "TIME_PERIOD", "OBS_VALUE"]]
+
+
 DATASETS = {
+    "ch_fso_besta": dict(
+        agency="CH1.BESTA", flow="DF_BESTA_EMPL1", key=".0._T.Q", norm=besta,
+        codelists={"Wirtschaftsabteilung": "NOGA"},
+        recode={"Wirtschaftsabteilung": _inverse(BESTA_NOGA)}),
+    "ch_fso_jobs_sex": dict(
+        agency="CH1.BESTA", flow="DF_BESTA_EMPL2", key="....Q", norm=jobs_sex,
+        codelists={"Grossregion": "REGION", "Wirtschaftssektor": "SECTOR",
+                   "Beschäftigungsgrad": "OCCUPATION_RATE", "Geschlecht": "SEX"},
+        recode={"Grossregion": _inverse(BESTA_REGION),
+                "Wirtschaftssektor": _inverse(BESTA_SECTOR),
+                "Beschäftigungsgrad": _inverse(BESTA_OCC),
+                "Geschlecht": _inverse(BESTA_SEX)}),
+    "ch_fso_vacancies": dict(
+        agency="CH1.BESTA", flow="DF_BESTA_VAC1", key="..Q", norm=vacancies,
+        codelists={"Offene Stellen": "INDICATOR_VAC", "Wirtschaftsabteilung": "NOGA"},
+        recode={"Offene Stellen": _inverse(BESTA_VAC),
+                "Wirtschaftsabteilung": _inverse(BESTA_NOGA)}),
     "ch_fso_cross_border_commuters": dict(
         agency="CH1.GGS", flow="DF_GGS_1", key="_T._T.Q._T.", norm=gg,
         codelists={"canton": "WORK_CANTON"}),
