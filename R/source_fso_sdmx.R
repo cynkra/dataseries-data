@@ -393,4 +393,63 @@ fso_sdmx_pop_detail <- function(dataset_id = "ch_fso_pop_detail") {
   list(id = dataset_id, data = data, meta = meta)
 }
 
+# BESTA employment-outlook index, quarterly, by economic division (issue #62).
+# FSO retired PX table px-x-0602000000_105 (PX-Web answers 400, its DAM asset has
+# no master any more, only a "related-replaced" link) and moved the cube to SDMX
+# CH1.BESTA / DF_BESTA_PREV1, DSD order NOGA.PREVISIONS.WEIGHT.FREQ. Key `.5.1.Q`
+# pins the composite index (PREVISIONS 5) weighted by jobs (WEIGHT 1), as before.
+# The flow starts in 1991-Q3 but is empty until 2004-Q1; empty cells are dropped.
+#
+# The SDMX flow codes the divisions as NOGA letters ("B-S", "24_25"); the PX cube
+# used division ranges ("5-96", "24-25"). We map back to the PX codes so the
+# published series ids, the datasheet default and the `noga-range` hierarchy stay
+# as they were. Same 20 divisions and periods; checked 2026-12-09 against the last
+# PX-Web vintage, a few dozen 2004-2019 cells come out 0.01 higher (rounding of the
+# two-decimal values differs between the channels). Labels come from CL_NOGA_KE.
+.BESTA_OUTLOOK_NOGA <- c(                      # PX code = SDMX code, display order
+  "5-96"  = "B-S",   "5-43"  = "B-F",   "10-33" = "C",     "24-25" = "24_25",
+  "26"    = "26",    "28"    = "28",    "41-43" = "F",     "45-96" = "G-S",
+  "45-47" = "G",     "49-53" = "H",     "55-56" = "I",     "58-63" = "J",
+  "62-63" = "62_63", "64-66" = "K",     "68-75" = "L_M",   "77-82" = "N",
+  "84"    = "O",     "85"    = "P",     "86-88" = "Q",     "90-96" = "R_S"
+)
+
+fso_sdmx_besta_outlook <- function(dataset_id = "ch_fso_besta_outlook") {
+  flow <- c("CH1.BESTA", "DF_BESTA_PREV1", "1.0.0")   # agency, flow, version
+  d <- sdmx_sliced(flow[1], flow[2], flow[3], ".5.1.Q",
+                   c("NOGA", "PREVISIONS", "WEIGHT", "FREQ"))
+  to_px <- setNames(names(.BESTA_OUTLOOK_NOGA), .BESTA_OUTLOOK_NOGA)
+  got <- unique(d$NOGA)
+  if (length(setdiff(got, names(to_px))) || length(setdiff(names(to_px), got)))
+    stop("besta_outlook: NOGA codes changed upstream; unmapped: ",
+         paste(setdiff(got, names(to_px)), collapse = ", "), "; missing: ",
+         paste(setdiff(names(to_px), got), collapse = ", "))
+
+  data <- tibble::tibble(Wirtschaftsabteilung = unname(to_px[d$NOGA]),
+                         date = d$date, value = d$value) |>
+    dplyr::arrange(Wirtschaftsabteilung, date)
+
+  # Labels: CL_NOGA_KE in en/de/fr/it, code prefix stripped and capitals recased
+  # while still keyed by the SDMX code, then re-keyed to the PX code.
+  structure <- .sdmx_codelists(flow[1], flow[2], flow[3])
+  cl <- structure$codelists$CL_NOGA_KE
+  sdmx_codes <- unname(.BESTA_OUTLOOK_NOGA)
+  dim <- list(
+    label = structure$concepts$NOGA,
+    levels = setNames(lapply(sdmx_codes, function(code) {
+      list(label = cl[[code]] %||% list(en = code))
+    }), sdmx_codes)
+  )
+  dim <- tidy_level_labels(dim, case_ref = .sdmx_noga_case_ref())
+  names(dim$levels) <- names(.BESTA_OUTLOOK_NOGA)
+
+  meta <- list(
+    source = list(url = "https://www.bfs.admin.ch/asset/en/px-x-0602000000_105"),
+    license = "fso", frequency = "quarterly", topic = "Labour",
+    updated = .sdmx_release_date(flow[1], flow[2], flow[3]),
+    dimensions = list(Wirtschaftsabteilung = dim)
+  )
+  list(id = dataset_id, data = data, meta = meta)
+}
+
 `%||%` <- function(a, b) if (is.null(a)) b else a

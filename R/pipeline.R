@@ -369,20 +369,9 @@ build <- function(only = NULL) {
                                 ),
                  "Labour"))
   # FSO BESTA employment-outlook index (forward-looking labour indicator), quarterly.
-  # The composite index (code 5), weighted by jobs (code 1); the two pinned dims drop
-  # out as degenerate, leaving Wirtschaftsabteilung (20 NOGA divisions).
-  besta_outlook_query <- list(
-    list(code = "Wirtschaftsabteilung", selection = list(filter = "all", values = list("*"))),
-    list(code = "Voraussichtliche Beschäftigungsentwicklung",
-         selection = list(filter = "item", values = list("5"))),
-    list(code = "Gewichtung", selection = list(filter = "item", values = list("1"))),
-    list(code = "Quartal", selection = list(filter = "all", values = list("*")))
-  )
-  add(.try_fetch("ch_fso_besta_outlook",
-                 fso_fetch("ch_fso_besta_outlook", "px-x-0602000000_105", besta_outlook_query,
-                           quarter_col = "Quartal",
-                           tidy_dims = "Wirtschaftsabteilung"),
-                 "Labour"))
+  # SDMX CH1.BESTA/DF_BESTA_PREV1 since FSO retired PX table px-x-0602000000_105
+  # (issue #62): composite index weighted by jobs, 20 NOGA divisions.
+  add(.try_fetch("ch_fso_besta_outlook", fso_sdmx_besta_outlook(), "Labour"))
 
   # FSO Excel-asset datasets (not in PX-Web): the macro depth — CPI, producer/
   # import prices, wages, population, unemployment, GDP by expenditure. Each is a
