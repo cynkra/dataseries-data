@@ -27,7 +27,7 @@
       "it": "Economia interna"
     }
   },
-  "updated": "2026-11-10",
+  "updated": "2026-12-14",
   "dimensions": {
     "fuel": {
       "label": {
@@ -197,5 +197,5 @@
     "fr": "Nombre de nouvelles immatriculations",
     "it": "Numero di nuove immatricolazioni"
   },
-  "fetched_utc": "2026-12-08 08:24:27"
+  "fetched_utc": "2026-12-09 08:28:43"
 }
