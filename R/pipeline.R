@@ -15,7 +15,7 @@ root <- tryCatch(
 )
 for (f in c("dates.R", "http.R", "datasheet.R", "io.R", "labels.R", "hierarchy.R", "source_snb.R", "source_kof.R",
             "source_fso.R", "source_fso_px.R", "source_fso_excel.R", "source_fso_excel_sets.R",
-            "source_fso_dam_csv.R", "source_fso_sdmx.R", "source_eurostat.R",
+            "source_fso_dam_csv.R", "source_fso_sdmx.R", "source_fso_sdmx_besta.R", "source_eurostat.R",
             "source_seco.R", "source_ffa.R", "source_adecco.R")) {
   source(file.path(root, f))
 }
@@ -335,39 +335,14 @@ build <- function(only = NULL) {
                            ),
                  "Tourism"))
 
-  # FSO: jobs by economic division, quarterly (the BESTA employment headline).
-  #
-  # Fetched from the DAM asset hub, not PX-Web. On 2026-08-28 14:00Z FSO replaced
-  # this cube's master with its CSV export instead of the .px; PX-Web has served
-  # 400 on the API and 500 in its own UI ever since (issue #33). The CSV itself is
-  # a complete, current cube, so fso_px_fetch() reads it and takes the fr/it/en
-  # level labels from the newest archived .px vintage, whose NOGA codes are the
-  # same. When FSO re-uploads a real .px this call keeps working unchanged: the
-  # fetcher branches on what the master actually is.
-  #
-  # round_values keeps this dataset bit-identical to its PX-Web history while the
-  # other four fso-pxweb datasets are still on the json-stat route. The .px/CSV
-  # masters carry DECIMALS=4; PX-Web served SHOWDECIMALS=0. Precision is a
-  # separate decision for the whole group, not a side effect of this repair.
-  add(.try_fetch("ch_fso_besta",
-                 fso_px_fetch("ch_fso_besta", "px-x-0602000000_101",
-                              select = list(`Beschäftigungsgrad` = "TOT",
-                                            `Geschlecht` = "TOT"),
-                              quarter_col = "Quartal",
-                              label_lifecycle = "NON_CURRENT",
-                              round_values = TRUE,
-                              tidy_dims = "Wirtschaftsabteilung"),
-                 "Labour"))
-
-  # FSO labour depth: job vacancies (leading indicator) + jobs by sex.
-  add(.try_fetch("ch_fso_vacancies",
-                 fso_fetch_auto("ch_fso_vacancies", "px-x-0602000000_103",
-                                tidy_dims = "Wirtschaftsabteilung"),
-                 "Labour"))
-  add(.try_fetch("ch_fso_jobs_sex",
-                 fso_fetch_auto("ch_fso_jobs_sex", "px-x-0602000000_102",
-                                ),
-                 "Labour"))
+  # FSO BESTA: jobs by economic division (the employment headline), job vacancies
+  # and jobs by region/sector/sex, quarterly. Read from SDMX CH1.BESTA since FSO
+  # moved the BESTA cubes off PX-Web and the DAM hub with the 2026-11-26 release
+  # (issues #59, #60, #61). R/source_fso_sdmx_besta.R maps the SDMX codes back to
+  # the PX ones, so series ids are unchanged.
+  add(.try_fetch("ch_fso_besta",     fso_sdmx_besta(),     "Labour"))
+  add(.try_fetch("ch_fso_vacancies", fso_sdmx_vacancies(), "Labour"))
+  add(.try_fetch("ch_fso_jobs_sex",  fso_sdmx_jobs_sex(),  "Labour"))
   # FSO BESTA employment-outlook index (forward-looking labour indicator), quarterly.
   # The composite index (code 5), weighted by jobs (code 1); the two pinned dims drop
   # out as degenerate, leaving Wirtschaftsabteilung (20 NOGA divisions).

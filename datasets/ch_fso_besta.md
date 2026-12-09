@@ -9,47 +9,39 @@
 - **source**: fso
 - **license**: fso (free reuse, attribution required)
 - **frequency**: quarterly
-- **coverage**: 1991-07 .. 2026-01
+- **coverage**: 1991-07 .. 2026-07
 - **series**: 60
-- **updated**: 2026-08-27 (from the cube's DAM embargo / PX `LAST-UPDATED`)
+- **updated**: 2026-11-26 (release timestamp of the flow's live "Actual" content constraint)
 
 ## What is special
 Number of jobs in Switzerland by industry, quarterly, down to two-digit divisions such as pharmaceuticals, financial services and health.
 
 ## Access
-- **type**: fso-dam-px — FSO PX cube via the DAM asset API
-- **table id**: `px-x-0602000000_101`
-- **endpoint / table id**: `px-x-0602000000_101` (node; real table at
-  `.../px-x-0602000000_101/px-x-0602000000_101.px`)
-- **call**: `fso_px_fetch("ch_fso_besta", "px-x-0602000000_101", select = list(
-  Beschäftigungsgrad = "TOT", Geschlecht = "TOT"), quarter_col = "Quartal",
-  label_lifecycle = "NON_CURRENT", round_values = TRUE)`.
-- **why not PX-Web**: on 2026-08-28 14:00Z FSO replaced this cube's DAM master
-  with its CSV export instead of the `.px`. PX-Web has returned 400 on the API
-  and 500 in its own UI ever since. The CSV is a complete, current cube, so we
-  read that; `label_lifecycle` takes the fr/it/en level labels from the newest
-  archived `.px`, whose NOGA codes are identical. The fetcher branches on what
-  the master actually is, so a fixed `.px` upload needs no change here.
+- **type**: fso-sdmx — FSO SDMX (disseminate.stats.swiss, agency CH1.BESTA), sliced to the headline
+- **flow**: `CH1.BESTA/DF_BESTA_EMPL1/1.0.0`
+- **call**: `fso_sdmx_besta("ch_fso_besta")` (`R/source_fso_sdmx_besta.R`)
+- Until the 2026-08-27 release this came from PX table `px-x-0602000000_101`, first via
+  PX-Web, then (after FSO broke the PX-Web cube on 2026-08-28, issue #33) as the DAM
+  `.px`/CSV master. With the 2026-11-26 release FSO retired the PX table: PX-Web answers
+  400 and the DAM asset (every vintage) lost its master link, keeping only a
+  "related-replaced" link to this flow (issue #59).
 
 ## Parsing recipe
-- The full cube is ~60 divisions x 10 employment-rate levels x 3 sexes x ~139
-  quarters (~250k cells), far over the 5000-cell cap. The query takes the
-  **headline slice**: `Wirtschaftsabteilung` = all, `Beschäftigungsgrad` = item
-  `TOT`, `Geschlecht` = item `TOT`, `Quartal` = all.
-- Even the headline slice (60 x 139) exceeds the cap, so the call **chunks by
-  `Quartal`** in groups of 40 quarters; each chunk is a separate POST and the
-  parts are `rbind`-ed back together. Dimensions/metadata are stable across
-  chunks.
-- Time is a single `Quartal` code like `1991Q3`; `.fso_make_date` maps quarter q
-  to month `(q-1)*3+1` and emits a first-of-quarter ISO `date`
-  (Q1->01, Q2->04, Q3->07, Q4->10), frequency quarterly.
-- Dimension **codes are German** even on `/en/` (`Wirtschaftsabteilung`,
-  `Beschäftigungsgrad`, `Geschlecht`, `Quartal`); kept as stored column values.
-- Level labels: FSO prints the NOGA code in front of every
-  `Wirtschaftsabteilung` label ("5-96 Total") and the sectors in capitals
-  ("SECTOR II"). `tidy_dims = "Wirtschaftsabteilung"` runs
-  `R/labels.R::tidy_level_labels()` on that dimension: code dropped, capitals
-  recased ("Total", "Sector II"; German is already in proper case).
+- One pre-sliced SDMX key `.0._T.Q` (DSD order `NOGA.OCCUPATION_RATE.SEX.FREQ`): all
+  occupation rates together (`0` = full-time and part-time) and both sexes (`_T`),
+  every NOGA code. ~8.5k rows, one GET.
+- `NOGA` codes are mapped back to the PX range codes the dataset has always published
+  (`B-S` → `5-96`, `B-F` → `5-43`, `B` → `5-9`, `C` → `10-33`, `19_20` → `19-20`,
+  `L` → `68`, `M` → `69-75`, `N` → `77-82`, `Nx78` → `77+79-82`, `R` → `90-93`, …;
+  table in `R/source_fso_sdmx_besta.R::.BESTA_NOGA`) and stored as
+  `Wirtschaftsabteilung`. The flow's `L_M` and `R_S` aggregates were not in the PX
+  table and are dropped.
+- `TIME_PERIOD` (`YYYY-Qn`) → first-of-quarter ISO.
+- Level labels from codelist `CL_NOGA_KE` (en/de/fr/it): code prefix dropped, section
+  capitals recased by `tidy_level_labels()` against Eurostat NACE.
+- Against the last PX vintage (8400 cells to 2026-Q2) every value is identical except
+  2026-Q2 for `5-96`, `45-96`, `77-82` and `77+79-82` (the usual revision of the
+  previous quarter, -6909 jobs in `77+79-82`).
 
 ## Dimensions
 - `Wirtschaftsabteilung` (Economic division): 60 NOGA codes. `5-96` = total;
@@ -58,13 +50,15 @@ Number of jobs in Switzerland by industry, quarterly, down to two-digit division
   service divisions `45`..`96`. Range codes like `10-12` are aggregates of the
   contained two-digit divisions.
 
-The source's `Beschäftigungsgrad` (Employment rate) and `Geschlecht` (Gender) columns
-only ever carry `TOT` here, so both are dropped: a one-option picker is pure noise. That
-leaves `Wirtschaftsabteilung` as the single dimension.
+The key pins the flow's `OCCUPATION_RATE` and `SEX` to their totals, so neither is a
+dimension here: a one-option picker is pure noise. That leaves `Wirtschaftsabteilung` as
+the single dimension.
 
 ## Labels
 - **units**: Number of jobs | de: Anzahl Beschäftigte | fr: Nombre d'emplois | it: Numero di impieghi
 - dim: Wirtschaftsabteilung
+  - 5-96: Total | de: Total | fr: Total | it: Totale
+  - 90-93: Arts, entertainment and recreation | de: Kunst, Unterhaltung und Erholung | fr: Arts, spectacles et activités récréatives | it: Attività artistiche, di intrattenimento e divertimento
   - 45-47: Wholesale and retail trade, repair of motor vehicles | de: Handel, Instandhaltung und Rep. von Kraftfahrzeugen | fr: Commerce, réparation d’automobiles et de motocycles | it: Commercio all'ingrosso e riparazione
 
 ## Display
@@ -147,12 +141,14 @@ children of `45-96` would then count those jobs twice.
 ## Caveats / simplifications
 - Only the total-level, total-sex slice is captured. The full-time/part-time and
   men/women breakdowns of this exact table are dropped here; the sex breakdown
-  lives in the sibling dataset `ch_fso_jobs_sex` (table `_102`).
-- No `updated` date is published by the API; latest quarter stands in.
+  lives in the sibling dataset `ch_fso_jobs_sex` (flow `DF_BESTA_EMPL2`).
+- `5-96` is labelled Total here; the codelist calls `B-S` "Industry, construction and
+  services". The codelist's English label for `R` (`90-93`) wrongly adds "other service
+  activities" (that is `S`, `94-96`), so `## Labels` pins it.
 
 ## Provenance
-Script: `R/source_fso.R::fso_fetch` (explicit chunked query built in
-`R/pipeline.R`). Datasheet authored 2026-06-01.
+Script: `R/source_fso_sdmx_besta.R::fso_sdmx_besta` (wired in `R/pipeline.R`).
+Datasheet authored 2026-06-01; moved to SDMX 2026-12-09.
 
 ## What is special (de)
 Zahl der Stellen in der Schweiz nach Branche, vierteljährlich, bis auf zweistellige Abteilungen wie Pharma, Finanzdienstleistungen und Gesundheit.
