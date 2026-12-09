@@ -33,12 +33,6 @@ CELL_CAP = 4500
 # selection: dim code -> list of item codes, or "*" for all. Dims not mentioned are
 # eliminated by PX-Web (the source's own ELIMINATION level).
 DATASETS = {
-    "ch_fso_besta_outlook": dict(
-        table="px-x-0602000000_105",
-        select={"Wirtschaftsabteilung": "*",
-                "Voraussichtliche Beschäftigungsentwicklung": ["5"],
-                "Gewichtung": ["1"], "Quartal": "*"},
-        time=("quarter", "Quartal"), noga="Wirtschaftsabteilung"),
     "ch_fso_hesta": dict(
         table="px-x-1003020000_103",
         select={"Jahr": "*", "Monat": [str(i) for i in range(1, 13)],

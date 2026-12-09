@@ -73,6 +73,25 @@ def gg(raw):
     return raw.rename(columns={"WORK_CANTON": "canton"})[["canton", "TIME_PERIOD", "OBS_VALUE"]]
 
 
+# ch_fso_besta_outlook publishes the PX-Web NOGA range codes it carried before the
+# move to SDMX (R/source_fso_sdmx.R::.BESTA_OUTLOOK_NOGA): API code -> SDMX code.
+BESTA_OUTLOOK_NOGA = {
+    "5-96": "B-S", "5-43": "B-F", "10-33": "C", "24-25": "24_25", "26": "26",
+    "28": "28", "41-43": "F", "45-96": "G-S", "45-47": "G", "49-53": "H",
+    "55-56": "I", "58-63": "J", "62-63": "62_63", "64-66": "K", "68-75": "L_M",
+    "77-82": "N", "84": "O", "85": "P", "86-88": "Q", "90-96": "R_S",
+}
+
+
+def besta_outlook(raw):
+    to_api = {v: k for k, v in BESTA_OUTLOOK_NOGA.items()}
+    d = raw.copy()
+    d["Wirtschaftsabteilung"] = d["NOGA"].map(to_api)
+    if d["Wirtschaftsabteilung"].isna().any():
+        raise RuntimeError(f"unmapped NOGA codes: {sorted(d[d['Wirtschaftsabteilung'].isna()]['NOGA'].unique())}")
+    return d[["Wirtschaftsabteilung", "TIME_PERIOD", "OBS_VALUE"]]
+
+
 def pop(raw):
     d = raw.rename(columns={"NATIONALITY_CATEGORY": "nationality", "SEX": "sex"})
     return d[["nationality", "sex", "TIME_PERIOD", "OBS_VALUE"]]
@@ -132,6 +151,10 @@ def vacancies(raw):
 
 
 DATASETS = {
+    "ch_fso_besta_outlook": dict(
+        agency="CH1.BESTA", flow="DF_BESTA_PREV1", key=".5.1.Q", norm=besta_outlook,
+        codelists={"Wirtschaftsabteilung": "NOGA"},
+        recode={"Wirtschaftsabteilung": BESTA_OUTLOOK_NOGA}),
     "ch_fso_besta": dict(
         agency="CH1.BESTA", flow="DF_BESTA_EMPL1", key=".0._T.Q", norm=besta,
         codelists={"Wirtschaftsabteilung": "NOGA"},
