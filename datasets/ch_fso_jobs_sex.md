@@ -7,48 +7,63 @@
 - **source**: fso
 - **license**: fso (free reuse, attribution required)
 - **frequency**: quarterly
-- **coverage**: 1995-07 .. 2026-01
+- **coverage**: 1991-07 .. 2026-07
 - **series**: 336
-- **updated**: not published (live PX-Web pull; latest observation 2026Q1)
+- **updated**: 2026-11-26 (release timestamp of the flow's live "Actual" content constraint)
 
 ## What is special
 Swiss jobs split by region, sector, full-time or part-time, and sex, the breakdowns the headline employment series reports only as a total. Sector detail stops at industry versus services; for economic divisions use `ch_fso_besta`.
 
 ## Access
-- **type**: fso-pxweb — FSO PX-Web (json-stat2)
-- **table id**: `px-x-0602000000_102`
-- **endpoint / table id**: `px-x-0602000000_102` (node; real table at
-  `.../px-x-0602000000_102/px-x-0602000000_102.px`)
-- **call**: `fso_fetch_auto("ch_fso_jobs_sex", "px-x-0602000000_102", ...)`
-  (auto-query, no hand-written selection).
+- **type**: fso-sdmx — FSO SDMX (disseminate.stats.swiss, agency CH1.BESTA), sliced to six occupation-rate levels
+- **flow**: `CH1.BESTA/DF_BESTA_EMPL2/1.0.0`
+- **call**: `fso_sdmx_jobs_sex("ch_fso_jobs_sex")` (`R/source_fso_sdmx_besta.R`)
+- Until the 2026-08-27 release this came from PX-Web table `px-x-0602000000_102`. With
+  the 2026-11-26 release FSO retired it: PX-Web answers 400 and the DAM asset only
+  carries a "related-replaced" link to this flow (issue #60).
 
 ## Parsing recipe
-- `fso_fetch_auto` reads table metadata, selects **all values of every
-  dimension**, detects the time dimension (`Quartal` here) and chunks by it so
-  each POST stays under the 5000-cell cap. Chunk size is
-  `floor(4500 / cells_per_period)` where `cells_per_period` is the product of the
-  four non-time dimension sizes; chunk parts are `rbind`-ed back together.
-- Time is a single `Quartal` code like `1995Q3`; `.fso_make_date` maps it to a
-  first-of-quarter ISO `date` (Q1->01, Q2->04, Q3->07, Q4->10), frequency
-  quarterly. Non-numeric (annual aggregate) time codes parse to NA and are
-  dropped.
-- Dimension **codes are German** even on `/en/` (`Grossregion`,
-  `Wirtschaftssektor`, `Beschäftigungsgrad`, `Geschlecht`, `Quartal`); kept as
-  stored column values.
+- One pre-sliced SDMX key `..0+1+6+7+8+10..Q` (DSD order
+  `REGION.SECTOR.OCCUPATION_RATE.SEX.FREQ`): all regions, sectors and sexes, and the
+  six occupation-rate levels the PX table had. The flow's FTE index (`9`) and the
+  part-time split (`2` 50-89%, `3` 15-49%, `4` <15%) were not in it and are not fetched.
+- Codes are mapped back to the PX ones, so series ids are unchanged: `REGION`
+  `CH0`/`CH01`..`CH07` → `Grossregion` `0`/`1`..`7`; `SECTOR` `B-S`/`B-F`/`G-S` →
+  `Wirtschaftssektor` `TOT`/`2`/`3`; `OCCUPATION_RATE` `0`/`1`/`6`/`7`/`8`/`10` →
+  `Beschäftigungsgrad` `TOT`/`1`/`2`/`3`/`4`/`4.1`; `SEX` `_T`/`1`/`2` → `Geschlecht`
+  `TOT`/`1`/`2`.
+- `TIME_PERIOD` (`YYYY-Qn`) → first-of-quarter ISO; empty cells dropped.
+- Level labels from the flow's codelists (en/de/fr/it). The region codelist
+  (`CL_NUTS2024`) is not translated ("Région lémanique" in every language), so the
+  eight region labels are set in `## Labels`.
+- Against the last PX-Web vintage: headcounts identical (bar the 2026-Q2 revision);
+  FTE (`4`) now whole numbers (PX-Web had one decimal, |diff| <= 0.5); the two
+  seasonally adjusted levels (`3`, `4.1`) re-estimated over their whole history, as
+  every release does. Six national series now start in 1991-Q3 instead of 1995-Q3.
 
 ## Dimensions
 - `Grossregion` (Major region): `0` Switzerland; `1` Lake Geneva, `2` Espace
   Mittelland, `3` North-Western Switzerland, `4` Zurich Region, `5` Eastern
   Switzerland, `6` Central Switzerland, `7` Ticino.
-- `Wirtschaftssektor` (Economic sector): `TOT` Sectors 2-3, `2` Sector 2
-  (industry), `3` Sector 3 (services).
+- `Wirtschaftssektor` (Economic sector): `TOT` industry, construction and services
+  (sectors 2-3), `2` secondary sector, `3` services.
 - `Beschäftigungsgrad` (Employment rate): `TOT` total, `1` full time, `2` part
   time, `3` total seasonally adjusted, `4` full-time equivalents, `4.1` FTE
   seasonally adjusted.
-- `Geschlecht` (Gender): `TOT` total, `1` man, `2` woman.
+- `Geschlecht` (Sex): `TOT` total, `1` male, `2` female.
 
 ## Labels
 - **units**: Number of jobs, or full-time equivalents | de: Anzahl Beschäftigte oder Vollzeitäquivalente | fr: Nombre d'emplois ou équivalents plein temps | it: Numero di impieghi o equivalenti a tempo pieno
+- dim: Grossregion
+  - **label**: Major region | de: Grossregion | fr: Grande région | it: Grande regione
+  - 0: Switzerland | de: Schweiz | fr: Suisse | it: Svizzera
+  - 1: Lake Geneva region | de: Genferseeregion | fr: Région lémanique | it: Regione del Lemano
+  - 2: Espace Mittelland | de: Espace Mittelland | fr: Espace Mittelland | it: Espace Mittelland
+  - 3: North-Western Switzerland | de: Nordwestschweiz | fr: Suisse du Nord-Ouest | it: Svizzera nordoccidentale
+  - 4: Zurich Region | de: Zürich | fr: Zurich | it: Zurigo
+  - 5: Eastern Switzerland | de: Ostschweiz | fr: Suisse orientale | it: Svizzera orientale
+  - 6: Central Switzerland | de: Zentralschweiz | fr: Suisse centrale | it: Svizzera centrale
+  - 7: Ticino | de: Tessin | fr: Tessin | it: Ticino
 
 ## Display
 - **split**: Geschlecht
@@ -71,11 +86,10 @@ Swiss jobs split by region, sector, full-time or part-time, and sex, the breakdo
   magnitude.
 - Sector detail is coarse (total / Sector 2 / Sector 3) compared with BESTA's
   NOGA divisions; use BESTA for fine industry cuts.
-- No `updated` date is published by the API; latest quarter stands in.
 
 ## Provenance
-Script: `R/source_fso.R::fso_fetch_auto` (auto-query; entry in `R/pipeline.R`).
-Datasheet authored 2026-06-01.
+Script: `R/source_fso_sdmx_besta.R::fso_sdmx_jobs_sex` (wired in `R/pipeline.R`).
+Datasheet authored 2026-06-01; moved to SDMX 2026-12-09.
 
 ## What is special (de)
 Schweizer Stellen nach Region, Sektor, Voll- oder Teilzeit und Geschlecht: die Gliederungen, welche die Hauptreihe nur als Total ausweist. Die Sektorgliederung endet bei Industrie und Dienstleistungen; für Wirtschaftsabteilungen siehe `ch_fso_besta`.

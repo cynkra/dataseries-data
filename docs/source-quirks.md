@@ -78,7 +78,7 @@ by how clean they are to ingest:
    here is `SERVICE` → STAT-TAB, so fall back to channel 1 or 2.
 4. **PX-Web / STAT-TAB** — `https://www.pxweb.bfs.admin.ch/`. `R/source_fso.R::fso_fetch_auto`
    speaks the JSON-stat2 API at `/api/v1/en/{id}/{id}.px` and serves the cubes we
-   already ship (besta, hesta, jobs_sex, vacancies). **But the newer STAT-TAB instance
+   still ship (hesta; besta, jobs_sex and vacancies moved to SDMX in 2026-12). **But the newer STAT-TAB instance
    is unreachable from our build env** (`/pxweb/…` → 400/404/500; `/api/v1/en/` nav
    lists ~673 ids that almost all 400 — stale, not a discovery tool). Old (2019)
    `mbannert` cube ids are retired. **Don't** sink time here for a cube that 400s — go
@@ -103,8 +103,18 @@ that instead of the json-stat API. Measured against the production route
   C1 characters to their CP1252 characters (`d’automobiles`), the same reading
   the `.px` route gets by decoding CP1252 explicitly.
 
-`ch_fso_besta` runs on this route today (see its datasheet); the other four
-`fso-pxweb` datasets are still on json-stat.
+`ch_fso_besta` ran on this route from 2026-08 until FSO retired the BESTA PX tables
+(below).
+
+**PX cubes get retired into SDMX.** With the 2026-11-26 release FSO moved all BESTA
+tables (`px-x-0602000000_101/102/103/105`) to stats.swiss. The signature: PX-Web
+answers 400 for the cube, and the DAM asset still exists but has **no `master` link
+in any vintage** (CURRENT and NON_CURRENT alike); its only data link is
+`rel: "related-replaced"`, a stats.swiss URL whose `df[id]` names the SDMX dataflow
+(`DF_BESTA_EMPL1`, `…EMPL2`, `…VAC1`, `…PREV1`, agency `CH1.BESTA`). The flows carry
+the same numbers under SDMX codes, so the fetchers map the codes back to the PX ones
+to keep series ids stable (`R/source_fso_sdmx_besta.R`). Expect other PX cubes to go
+the same way: when one starts failing, look for a `related-replaced` link first.
 
 Three gotchas:
 
