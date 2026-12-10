@@ -3462,7 +3462,7 @@
     "end": "2030-01-01",
     "n_series": 359,
     "updated": "2025-03-18",
-    "fetched": "2026-12-09 17:48:08",
+    "fetched": "2026-12-10 10:39:07",
     "load": "whole",
     "data": "ch_ffa_finances.csv",
     "meta": "ch_ffa_finances.json"
