@@ -21,7 +21,7 @@
       "fr": "Secrétariat d'État à l'économie (SECO)",
       "it": "Segreteria di Stato dell'economia (SECO)"
     },
-    "url": "https://www.seco.admin.ch/de/konsumentenstimmung",
+    "url": "https://www.seco.admin.ch/en/consumer-sentiment",
     "key": "seco"
   },
   "license": "seco",
@@ -29,10 +29,10 @@
   "dimensions": {
     "type": {
       "label": {
-        "en": "Index or standard deviation",
-        "de": "Index oder Standardabweichung",
-        "fr": "Indice ou écart-type",
-        "it": "Indice o deviazione standard"
+        "en": "Index or standard error",
+        "de": "Index oder Standardfehler",
+        "fr": "Indice ou erreur-type",
+        "it": "Indice o errore standard"
       },
       "levels": {
         "index": {
@@ -46,10 +46,10 @@
         },
         "sd": {
           "label": {
-            "en": "Standard deviation",
-            "de": "Standardabweichung",
-            "fr": "Écart-type",
-            "it": "Deviazione standard"
+            "en": "Standard error of the index estimate",
+            "de": "Standardfehler des Indexschätzers",
+            "fr": "Erreur-type de l’estimation de l’indice",
+            "it": "Errore standard della stima dell’indice"
           },
           "data": true
         }
@@ -65,109 +65,109 @@
       "levels": {
         "ks_i63_index_q": {
           "label": {
-            "en": "Consumer sentiment index",
-            "de": "Index der Konsumentenstimmung",
-            "fr": "Indice du climat de consommation",
-            "it": "Indice del clima di fiducia dei consumatori"
+            "en": "Consumer sentiment index (quarterly data)",
+            "de": "Index der Konsumentenstimmung (Quartalsdaten)",
+            "fr": "Indice du climat de consommation (données trimestrielles)",
+            "it": "Indice del clima di fiducia dei consumatori (dati trimestrali)"
           },
           "data": true
         },
         "ks_i11_econ_hist_q": {
           "label": {
-            "en": "Past economic situation",
-            "de": "Vergangene Wirtschaftsentwicklung",
-            "fr": "Situation économique générale passée",
-            "it": "Situazione economica negli ultimi mesi"
+            "en": "Past economic situation (quarterly data)",
+            "de": "Vergangene Wirtschaftsentwicklung (Quartalsdaten)",
+            "fr": "Situation économique générale passée (données trimestrielles)",
+            "it": "Situazione economica negli ultimi mesi (dati trimestrali)"
           },
           "data": true
         },
         "ks_i12_econ_exp_q": {
           "label": {
-            "en": "Economic outlook",
-            "de": "Erwartete Wirtschaftsentwicklung",
-            "fr": "Situation économique générale à venir",
-            "it": "Situazione economica nei prossimi mesi"
+            "en": "Economic outlook (quarterly data)",
+            "de": "Erwartete Wirtschaftsentwicklung (Quartalsdaten)",
+            "fr": "Situation économique générale à venir (données trimestrielles)",
+            "it": "Situazione economica nei prossimi mesi (dati trimestrali)"
           },
           "data": true
         },
         "ks_i21_price_hist_q": {
           "label": {
-            "en": "Past price situation",
-            "de": "Vergangene Preisentwicklung",
-            "fr": "Évolution passée des prix",
-            "it": "Evoluzione dei prezzi negli ultimi mesi"
+            "en": "Past price situation (quarterly data)",
+            "de": "Vergangene Preisentwicklung (Quartalsdaten)",
+            "fr": "Évolution passée des prix (données trimestrielles)",
+            "it": "Evoluzione dei prezzi negli ultimi mesi (dati trimestrali)"
           },
           "data": true
         },
         "ks_i22_price_exp_q": {
           "label": {
-            "en": "Price outlook, 12 months",
-            "de": "Erwartete Preisentwicklung, 12 Monate",
-            "fr": "Évolution des prix à venir, 12 mois",
-            "it": "Evoluzione futura dei prezzi, 12 mesi"
+            "en": "Price outlook, 12 months (quarterly data)",
+            "de": "Erwartete Preisentwicklung, 12 Monate (Quartalsdaten)",
+            "fr": "Évolution des prix à venir, 12 mois (données trimestrielles)",
+            "it": "Evoluzione futura dei prezzi, 12 mesi (dati trimestrali)"
           },
           "data": true
         },
         "ks_i31_job_secure_q": {
           "label": {
-            "en": "Job security situation",
-            "de": "Sicherheit der Arbeitsplätze",
-            "fr": "Sécurité de l'emploi",
-            "it": "Sicurezza degli impieghi"
+            "en": "Job security situation (quarterly data)",
+            "de": "Sicherheit der Arbeitsplätze (Quartalsdaten)",
+            "fr": "Sécurité de l'emploi (données trimestrielles)",
+            "it": "Sicurezza degli impieghi (dati trimestrali)"
           },
           "data": true
         },
         "ks_i32_unemp_exp_q": {
           "label": {
-            "en": "Unemployment outlook",
-            "de": "Entwicklung der Arbeitslosenzahl",
-            "fr": "Évolution future du chômage",
-            "it": "Evoluzione della disoccupazione"
+            "en": "Unemployment outlook (quarterly data)",
+            "de": "Entwicklung der Arbeitslosenzahl (Quartalsdaten)",
+            "fr": "Évolution future du chômage (données trimestrielles)",
+            "it": "Evoluzione della disoccupazione (dati trimestrali)"
           },
           "data": true
         },
         "ks_i41_fin_pos_hist_q": {
           "label": {
-            "en": "Past financial situation",
-            "de": "Vergangene finanzielle Lage",
-            "fr": "Situation financière passée",
-            "it": "Situazione finanziaria negli ultimi mesi"
+            "en": "Past financial situation (quarterly data)",
+            "de": "Vergangene finanzielle Lage (Quartalsdaten)",
+            "fr": "Situation financière passée (données trimestrielles)",
+            "it": "Situazione finanziaria negli ultimi mesi (dati trimestrali)"
           },
           "data": true
         },
         "ks_i42_fin_pos_exp_q": {
           "label": {
-            "en": "Financial outlook",
-            "de": "Erwartete finanzielle Lage",
-            "fr": "Situation financière à venir",
-            "it": "Situazione finanziaria nei prossimi mesi"
+            "en": "Financial outlook (quarterly data)",
+            "de": "Erwartete finanzielle Lage (Quartalsdaten)",
+            "fr": "Situation financière à venir (données trimestrielles)",
+            "it": "Situazione finanziaria nei prossimi mesi (dati trimestrali)"
           },
           "data": true
         },
         "ks_i51_save_q": {
           "label": {
-            "en": "Current savings / debt situation",
-            "de": "Aktuelle Situation: Sparen / Schulden",
-            "fr": "Épargner / contracter des dettes : situation actuelle",
-            "it": "Risparmiare / nuovi debiti: situazione attuale"
+            "en": "Current savings / debt situation (quarterly data)",
+            "de": "Aktuelle Situation: Sparen / Schulden (Quartalsdaten)",
+            "fr": "Épargner / contracter des dettes : situation actuelle (données trimestrielles)",
+            "it": "Risparmiare / nuovi debiti: situazione attuale (dati trimestrali)"
           },
           "data": true
         },
         "ks_i52_spend_q": {
           "label": {
-            "en": "Moment to make major purchases",
-            "de": "Zeitpunkt für grössere Anschaffungen",
-            "fr": "Moment favorable pour de grandes acquisitions",
-            "it": "Momento favorevole per grandi acquisti"
+            "en": "Moment to make major purchases (quarterly data)",
+            "de": "Zeitpunkt für grössere Anschaffungen (Quartalsdaten)",
+            "fr": "Moment favorable pour de grandes acquisitions (données trimestrielles)",
+            "it": "Momento favorevole per grandi acquisti (dati trimestrali)"
           },
           "data": true
         },
         "ks_i53_save_exp_q": {
           "label": {
-            "en": "Savings / debt outlook",
-            "de": "Erwartete Situation: Sparen / Schulden",
-            "fr": "Épargner / contracter des dettes : prochains 12 mois",
-            "it": "Risparmiare / nuovi debiti: prossimi 12 mesi"
+            "en": "Savings / debt outlook (quarterly data)",
+            "de": "Erwartete Situation: Sparen / Schulden (Quartalsdaten)",
+            "fr": "Épargner / contracter des dettes : prochains 12 mois (données trimestrielles)",
+            "it": "Risparmiare / nuovi debiti: prossimi 12 mesi (dati trimestrali)"
           },
           "data": true
         },
@@ -252,24 +252,24 @@
   },
   "units": {
     "index": {
-      "en": "Index",
-      "de": "Index",
-      "fr": "Indice",
-      "it": "Indice"
+      "en": "Index points",
+      "de": "Indexpunkte",
+      "fr": "Points d’indice",
+      "it": "Punti indice"
     },
     "sd": {
-      "en": "Standard deviation",
-      "de": "Standardabweichung",
-      "fr": "Écart-type",
-      "it": "Deviazione standard"
+      "en": "Index points",
+      "de": "Indexpunkte",
+      "fr": "Points d’indice",
+      "it": "Punti indice"
     }
   },
-  "updated": "2026-11-03 08:00:32",
+  "updated": "2026-12-08 14:21:49",
   "notes": {
-    "en": "Consumer Sentiment Survey. Further information can be found in the Methodology document.",
-    "de": "Konsumentenstimmungsindex. Weitere Informationen sind im Methodik-Dokument zu finden.",
-    "fr": "Indice du climat de consommation. Vous trouverez de plus amples informations dans le document méthodologique.",
-    "it": "Indice del clima di fiducia dei consumatori. Per maggiori informazioni leggere il documento sulla metodologia impiegata."
+    "en": "Consumer sentiment survey. Monthly observations are available from January 2023 and are neither seasonally nor calendar adjusted. Quarterly series are available from Q4 1972, both unadjusted and seasonally and calendar adjusted. The level of the historical quarterly data from 1972 to 2023 has been aligned with the current survey from 2024. Further information is available in the Methodology document. Since 2024, the quarterly series have been continued using the first month of each quarter, rather than the average of the three months. The 'sd' series report the standard error of the index estimate in index points. A 95% confidence interval is obtained as the index plus or minus 1.96 standard errors. Five-year price expectations refer to the annual price change in the fifth year relative to the fourth year, rather than the cumulative change over five years.",
+    "de": "Konsumentenstimmungsindex. Monatsdaten stehen ab Januar 2023 zur Verfügung und sind nicht saison- oder kalenderbereinigt. Quartalsreihen liegen ab dem 4. Quartal 1972 unbereinigt sowie saison- und kalenderbereinigt vor. Das Niveau der historischen Quartalsdaten von 1972 bis 2023 wurde an die aktuelle Erhebung ab 2024 angeglichen. Weitere Informationen sind im Methodik-Dokument zu finden. Seit 2024 werden die Quartalsreihen mit dem ersten Monat des jeweiligen Quartals fortgeführt, nicht mit dem Durchschnitt der drei Monate. Die Reihen vom Typ 'sd' zeigen den Standardfehler des Indexschätzers in Indexpunkten. Ein 95%-Vertrauensintervall ergibt sich aus dem Index zuzüglich beziehungsweise abzüglich 1,96 Standardfehlern. Die Preiserwartungen in fünf Jahren beziehen sich auf die jährliche Preisveränderung im fünften gegenüber dem vierten Jahr, nicht auf die kumulierte Veränderung über fünf Jahre.",
+    "fr": "Indice du climat de consommation. Les données mensuelles sont disponibles depuis janvier 2023 et ne sont corrigées ni des variations saisonnières ni des effets calendaires. Les séries trimestrielles sont disponibles depuis le 4e trimestre 1972, sous forme brute ainsi que corrigée des variations saisonnières et des effets calendaires. Le niveau des données trimestrielles historiques de 1972 à 2023 a été adapté à celui de l’enquête actuelle depuis 2024. De plus amples informations figurent dans le document méthodologique. Depuis 2024, les séries trimestrielles sont prolongées avec les résultats du premier mois de chaque trimestre, et non avec la moyenne des trois mois. Les séries de type 'sd' indiquent l’erreur-type de l’estimation de l’indice, en points d’indice. Un intervalle de confiance à 95 % correspond à l’indice plus ou moins 1,96 erreur-type. Les attentes de prix à cinq ans portent sur la variation annuelle des prix entre la quatrième et la cinquième année, et non sur la variation cumulée sur cinq ans.",
+    "it": "Indice del clima di fiducia dei consumatori. I dati mensili sono disponibili da gennaio 2023 e non sono destagionalizzati né corretti per gli effetti di calendario. Le serie trimestrali sono disponibili dal 4° trimestre 1972, sia grezze sia destagionalizzate e corrette per gli effetti di calendario. Il livello dei dati trimestrali storici dal 1972 al 2023 è stato adeguato a quello dell’indagine attuale dal 2024. Maggiori informazioni sono disponibili nel documento metodologico. Dal 2024, le serie trimestrali sono proseguite utilizzando il primo mese di ogni trimestre, anziché la media dei tre mesi. Le serie di tipo 'sd' indicano l’errore standard della stima dell’indice in punti indice. Un intervallo di confidenza al 95% si ottiene come indice più o meno 1,96 errori standard. Le aspettative sui prezzi a cinque anni si riferiscono alla variazione annua dei prezzi tra il quarto e il quinto anno, anziché alla variazione cumulata su cinque anni."
   },
   "topic": {
     "key": "business-cycle-sentiment",
@@ -310,5 +310,5 @@
     "fr": "Comment les ménages suisses voient l'économie, les prix, la sécurité de l'emploi, leurs propres finances et les achats importants. Brut et désaisonnalisé.",
     "it": "Come le economie domestiche svizzere vedono l'economia, i prezzi, la sicurezza del posto di lavoro, le proprie finanze e i grandi acquisti. Grezzo e destagionalizzato."
   },
-  "fetched_utc": "2026-12-13 08:26:33"
+  "fetched_utc": "2026-12-14 08:36:26"
 }

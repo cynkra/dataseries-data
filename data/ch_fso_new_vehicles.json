@@ -5,7 +5,7 @@
     "fuel"
   ],
   "start": "2005-01-01",
-  "end": "2026-10-01",
+  "end": "2026-11-01",
   "source": {
     "name": {
       "en": "Swiss Federal Statistical Office (FSO)",
@@ -197,5 +197,5 @@
     "fr": "Nombre de nouvelles immatriculations",
     "it": "Numero di nuove immatricolazioni"
   },
-  "fetched_utc": "2026-12-13 08:26:33"
+  "fetched_utc": "2026-12-14 08:36:26"
 }
