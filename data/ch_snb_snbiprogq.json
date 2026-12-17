@@ -6,7 +6,7 @@
     "D1"
   ],
   "start": "2001-01-01",
-  "end": "2029-04-01",
+  "end": "2029-07-01",
   "title": {
     "en": "Inflation forecast (SNB)",
     "de": "Inflationsprognose (SNB)",
@@ -936,6 +936,14 @@
             "fr": "Septembre 2026 (prévision avec taux directeur BNS à 0,00%)"
           },
           "data": true
+        },
+        "D2026POFFP": {
+          "label": {
+            "en": "December 2026 (Forecast with SNB policy rate at 0.00%)",
+            "de": "Dezember 2026 (Prognose mit SNB-Leitzins 0,00%)",
+            "fr": "Décembre 2026 (prévision avec taux directeur BNS à 0,00%)"
+          },
+          "data": true
         }
       },
       "hierarchy": {
@@ -1073,7 +1081,8 @@
         "2026": {
           "M2026POFFP": [],
           "J2026POFFP": [],
-          "S2026POFFP": []
+          "S2026POFFP": [],
+          "D2026POFFP": []
         }
       }
     },
@@ -1107,7 +1116,7 @@
       }
     }
   },
-  "updated": "2026-09-30 15:00",
+  "updated": "2026-12-16 15:00",
   "topic": {
     "key": "prices",
     "name": {
@@ -1140,11 +1149,11 @@
     "fr": "La prévision d'inflation de la Banque nationale suisse, un profil par appréciation trimestrielle, à côté de l'inflation effectivement observée.",
     "it": "La previsione d'inflazione della Banca nazionale svizzera, un profilo per ogni valutazione trimestrale, accanto all'inflazione effettivamente osservata."
   },
-  "fetched_utc": "2026-10-01 08:39:01",
   "units": {
     "en": "Percent, change in consumer prices from a year earlier",
     "de": "Prozent, Veränderung der Konsumentenpreise gegenüber Vorjahr",
     "fr": "Pour cent, variation des prix à la consommation sur un an",
     "it": "Percento, variazione dei prezzi al consumo su base annua"
-  }
+  },
+  "fetched_utc": "2026-12-17 08:23:35"
 }
