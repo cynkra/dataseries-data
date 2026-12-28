@@ -3372,54 +3372,6 @@
     "meta": "ch_snb_zimoma.json"
   },
   {
-    "id": "ch_ffa_finances",
-    "title": {
-      "en": "Government finances",
-      "de": "Öffentliche Finanzen",
-      "fr": "Finances publiques",
-      "it": "Finanze pubbliche"
-    },
-    "concept": {
-      "en": "National accounts / Government finance",
-      "leaf": {
-        "en": "Government finance",
-        "de": "Öffentliche Finanzen",
-        "fr": "Finances publiques",
-        "it": "Finanze pubbliche"
-      }
-    },
-    "canonical": true,
-    "featured": null,
-    "topic": {
-      "key": "national-accounts",
-      "name": {
-        "en": "National accounts",
-        "de": "Volkswirtschaftliche Gesamtrechnung",
-        "fr": "Comptes nationaux",
-        "it": "Conti nazionali"
-      }
-    },
-    "source": {
-      "key": "ffa",
-      "name": {
-        "en": "Federal Finance Administration (FFA)",
-        "de": "Eidgenössische Finanzverwaltung (EFV)",
-        "fr": "Administration fédérale des finances (AFF)",
-        "it": "Amministrazione federale delle finanze (AFF)"
-      }
-    },
-    "license": "opendata-swiss",
-    "frequency": "annual",
-    "start": "1990-01-01",
-    "end": "2030-01-01",
-    "n_series": 359,
-    "updated": "2025-03-18",
-    "fetched": "2026-12-27 08:24:29",
-    "load": "whole",
-    "data": "ch_ffa_finances.csv",
-    "meta": "ch_ffa_finances.json"
-  },
-  {
     "id": "ch_adecco_sjmi",
     "title": {
       "en": "Adecco Group Swiss Job Market Index",
@@ -3466,5 +3418,53 @@
     "load": "whole",
     "data": "ch_adecco_sjmi.csv",
     "meta": "ch_adecco_sjmi.json"
+  },
+  {
+    "id": "ch_ffa_finances",
+    "title": {
+      "en": "Government finances",
+      "de": "Öffentliche Finanzen",
+      "fr": "Finances publiques",
+      "it": "Finanze pubbliche"
+    },
+    "concept": {
+      "en": "National accounts / Government finance",
+      "leaf": {
+        "en": "Government finance",
+        "de": "Öffentliche Finanzen",
+        "fr": "Finances publiques",
+        "it": "Finanze pubbliche"
+      }
+    },
+    "canonical": true,
+    "featured": null,
+    "topic": {
+      "key": "national-accounts",
+      "name": {
+        "en": "National accounts",
+        "de": "Volkswirtschaftliche Gesamtrechnung",
+        "fr": "Comptes nationaux",
+        "it": "Conti nazionali"
+      }
+    },
+    "source": {
+      "key": "ffa",
+      "name": {
+        "en": "Federal Finance Administration (FFA)",
+        "de": "Eidgenössische Finanzverwaltung (EFV)",
+        "fr": "Administration fédérale des finances (AFF)",
+        "it": "Amministrazione federale delle finanze (AFF)"
+      }
+    },
+    "license": "opendata-swiss",
+    "frequency": "annual",
+    "start": "1990-01-01",
+    "end": "2030-01-01",
+    "n_series": 359,
+    "updated": "2025-03-18",
+    "fetched": "2026-12-28 10:36:21",
+    "load": "whole",
+    "data": "ch_ffa_finances.csv",
+    "meta": "ch_ffa_finances.json"
   }
 ]

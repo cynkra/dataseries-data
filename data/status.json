@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-28 08:29 UTC",
+  "checked": "2026-12-28 10:36 UTC",
   "counts": {
     "green": 71,
     "red": 0,
@@ -767,17 +767,6 @@
       "status": "green"
     },
     {
-      "id": "ch_ffa_finances",
-      "title": "Government finances",
-      "source": "Federal Finance Administration (FFA)",
-      "frequency": "annual",
-      "end": "2030-01-01",
-      "updated": "2025-03-18",
-      "age_days": -1100,
-      "threshold_days": 825,
-      "status": "green"
-    },
-    {
       "id": "ch_adecco_sjmi",
       "title": "Adecco Group Swiss Job Market Index",
       "source": "University of Zurich (Stellenmarkt-Monitor Schweiz)",
@@ -786,6 +775,17 @@
       "updated": "2026-10-15",
       "age_days": 180,
       "threshold_days": 435,
+      "status": "green"
+    },
+    {
+      "id": "ch_ffa_finances",
+      "title": "Government finances",
+      "source": "Federal Finance Administration (FFA)",
+      "frequency": "annual",
+      "end": "2030-01-01",
+      "updated": "2025-03-18",
+      "age_days": -1100,
+      "threshold_days": 825,
       "status": "green"
     }
   ]
