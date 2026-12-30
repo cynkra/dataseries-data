@@ -3,7 +3,7 @@
   "id": "ch_kof_barometer",
   "dim_order": [],
   "start": "1991-01-01",
-  "end": "2026-11-01",
+  "end": "2026-12-01",
   "title": {
     "en": "KOF Economic Barometer",
     "de": "KOF Konjunkturbarometer",
@@ -22,7 +22,7 @@
   },
   "license": "kof",
   "frequency": "monthly",
-  "updated": "2026-11-25",
+  "updated": "2026-12-22",
   "dimensions": {},
   "topic": {
     "key": "business-cycle-sentiment",
@@ -55,5 +55,5 @@
     "fr": "Indice",
     "it": "Indice"
   },
-  "fetched_utc": "2026-12-29 08:27:05"
+  "fetched_utc": "2026-12-30 08:27:09"
 }

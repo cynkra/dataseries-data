@@ -1,13 +1,20 @@
 {
-  "ts": "2026-12-29T14:22:08Z",
+  "ts": "2026-12-30T08:27:11Z",
   "alert_after_days": 3,
   "skips": [
     {
+      "id": "ch_ffa_finances",
+      "error": "Failed to perform HTTP request. Caused by error in `curl::curl_fetch_memory()`: ! Timeout was reached [www.data.finance.admin.ch]: Connection timed out after 15002 milliseconds",
+      "route": "outage",
+      "escalated": false,
+      "consecutive_days": 1
+    },
+    {
       "id": "ch_adecco_sjmi",
-      "error": "Failed to perform HTTP request. Caused by error in `curl::curl_fetch_memory()`: ! Timeout was reached [www.stellenmarktmonitor.uzh.ch]: Connection timed out after 15000 milliseconds",
+      "error": "Failed to perform HTTP request. Caused by error in `curl::curl_fetch_memory()`: ! Timeout was reached [www.stellenmarktmonitor.uzh.ch]: Connection timed out after 15002 milliseconds",
       "route": "outage",
       "escalated": true,
-      "consecutive_days": 6
+      "consecutive_days": 7
     }
   ]
 }
