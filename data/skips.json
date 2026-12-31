@@ -1,13 +1,13 @@
 {
-  "ts": "2026-12-30T14:22:40Z",
+  "ts": "2026-12-31T08:26:22Z",
   "alert_after_days": 3,
   "skips": [
     {
       "id": "ch_adecco_sjmi",
-      "error": "Failed to perform HTTP request. Caused by error in `curl::curl_fetch_memory()`: ! Timeout was reached [www.stellenmarktmonitor.uzh.ch]: Connection timed out after 15000 milliseconds",
+      "error": "Failed to perform HTTP request. Caused by error in `curl::curl_fetch_memory()`: ! Timeout was reached [www.stellenmarktmonitor.uzh.ch]: Connection timed out after 15001 milliseconds",
       "route": "outage",
       "escalated": true,
-      "consecutive_days": 7
+      "consecutive_days": 8
     }
   ]
 }
